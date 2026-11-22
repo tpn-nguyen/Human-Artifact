@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Human Thinking Not Found</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;600;800;900&display=swap');
+
+:root {
+  --red: #ff3030;
+  --black: #080808;
+  --white: #f1f0eb;
+  --gray: #777;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: .12;
+  background: repeating-linear-gradient(
+    transparent 0px, transparent 3px,
+    rgba(255,255,255,.09) 4px
+  );
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 5%;
+  border-bottom: 1px solid #292929;
+  font: 11px 'Space Mono', monospace;
+  color: #888;
+  letter-spacing: 1px;
+}
+
+.red { color: var(--red); }
+.container {
+  width: min(850px, 90%);
+  margin: auto;
+}
+.screen {
+  display: none;
+  min-height: 78vh;
+  padding: 90px 0 70px;
+  animation: appear .5s ease;
+}
+.screen.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glitch {
+  0%, 90%, 100% { transform: translate(0); }
+  92% { transform: translate(-3px, 2px); }
+  94% { transform: translate(3px, -2px); }
+  96% { transform: translate(-2px, 0); }
+}
+
+.eyebrow {
+  font: 11px 'Space Mono', monospace;
+  color: var(--red);
+  letter-spacing: 2px;
+  margin-bottom: 28px;
+}
+
+h1 {
+  font-size: clamp(65px, 12vw, 125px);
+  font-weight: 900;
+  line-height: .83;
+  letter-spacing: -8px;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: clamp(34px, 6vw, 62px);
+  line-height: 1;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
+
+h3 {
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+p {
+  color: #999;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.subtitle {
+  font: 12px 'Space Mono', monospace;
+  color: #888;
+  letter-spacing: 2px;
+}
+
+.status {
+  border: 1px solid #542020;
+  color: var(--red);
+  display: inline-block;
+  padding: 8px 12px;
+  font: 10px 'Space Mono', monospace;
+  margin-bottom: 35px;
+}
+
+.diagnostic {
+  margin: 45px 0;
+  border-top: 1px solid #333;
+}
+.diagnostic div {
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #292929;
+  font: 11px 'Space Mono', monospace;
+}
+.fail { color: var(--red); }
+
+button {
+  background: var(--red);
+  color: white;
+  border: 1px solid var(--red);
+  padding: 16px 25px;
+  font: 12px 'Space Mono', monospace;
+  cursor: pointer;
+  transition: .2s;
+  margin-top: 25px;
+}
+button:hover {
+  background: white;
+  color: black;
+  border-color: white;
+}
+button.secondary {
+  background: transparent;
+  border-color: #555;
+  color: white;
+}
+button.secondary:hover {
+  border-color: white;
+  background: white;
+  color: black;
+}
+
+.progress {
+  height: 2px;
+  background: #333;
+  margin: 30px 0;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--red);
+  transition: width .4s;
+}
+
+.question-number {
+  font: 12px 'Space Mono', monospace;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+  margin-top: 30px;
+}
+.option {
+  text-align: left;
+  padding: 20px;
+  background: #101010;
+  color: #ddd;
+  border: 1px solid #333;
+  margin: 0;
+  font: 13px 'Inter', sans-serif;
+  line-height: 1.5;
+}
+.option:hover, .option.selected {
+  border-color: var(--red);
+  background: #211010;
+  color: white;
+}
+
+.input-box {
+  width: 100%;
+  background: #111;
+  border: 1px solid #444;
+  color: white;
+  padding: 17px;
+  font: 13px 'Space Mono', monospace;
+  margin-top: 20px;
+  resize: vertical;
+}
+.input-box:focus { outline: 1px solid var(--red); }
+
+.feedback {
+  color: var(--red);
+  font: 11px 'Space Mono', monospace;
+  margin-top: 15px;
+  min-height: 20px;
+}
+
+.big-404 {
+  color: var(--red);
+  animation: glitch 3s infinite;
+}
+
+.quote {
+  border-left: 2px solid var(--red);
+  padding: 15px 25px;
+  margin: 30px 0;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+footer {
+  border-top: 1px solid #292929;
+  padding: 22px 5%;
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+  font: 10px 'Space Mono', monospace;
+}
+
+@media(max-width:600px) {
+  h1 { letter-spacing: -4px; }
+  .screen { padding-top: 65px; }
+  nav { font-size: 9px; }
+  footer { font-size: 8px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <span>HUMAN.EXE <span class="red">/ SYSTEM FAILURE</span></span>
+  <span id="clock">SYSTEM OFFLINE</span>
+</nav>
+
+<main class="container">
+
+<!-- SCREEN 1: OPENING -->
+<section class="screen active" id="s1">
+  <div class="eyebrow">UNKNOWN SYSTEM // 2026</div>
+  <div class="status">● CRITICAL ERROR DETECTED</div>
+  <h1 class="big-404">404</h1>
+  <h2>HUMAN THINKING<br><span class="red">NOT FOUND.</span></h2>
+  <p>
+    An unexpected error has occurred.<br>
+    Your ability to think independently may be unavailable.
+  </p>
+
+  <div class="diagnostic">
+    <div><span>CREATIVITY.exe</span><span class="fail">NOT RESPONDING</span></div>
+    <div><span>CRITICAL_THINKING.exe</span><span class="fail">CONNECTION LOST</span></div>
+    <div><span>DECISION_MAKING.exe</span><span class="fail">NOT DETECTED</span></div>
+    <div><span>IMAGINATION.exe</span><span class="fail">UNKNOWN ERROR</span></div>
+  </div>
+
+  <p class="subtitle">THE SYSTEM HAS DETECTED A POSSIBLE CAUSE:</p>
+  <h3 style="margin-top:12px">Overdependence on artificial intelligence.</h3>
+  <button onclick="go(2)">[ RUN DIAGNOSTICS ] →</button>
+</section>
+
+<!-- SCREEN 2: THE QUESTION -->
+<section class="screen" id="s2">
+  <div class="eyebrow">SYSTEM DIAGNOSTICS / 01</div>
+  <div class="status">AI CONNECTION: TERMINATED</div>
+  <h2>What happens when AI <span class="red">disappears?</span></h2>
+  <p>
+    Imagine waking up tomorrow and discovering that every AI tool
+    has suddenly stopped working.
+  </p>
+  <div class="quote">
+    No ChatGPT. No instant answers. No generated ideas.
+    No machine to think for you.
+  </div>
+  <p>
+    Would you know how to write, create, solve problems,
+    and make decisions on your own?
+  </p>
+  <button onclick="go(3)">[ ENTER HUMAN MODE ] →</button>
+</section>
+
+<!-- SCREEN 3: CREATIVITY -->
+<section class="screen" id="s3">
+  <div class="eyebrow">DIAGNOSTIC TEST / 01</div>
+  <div class="question-number">ERROR 001 — CREATIVITY FAILURE</div>
+  <h2>Can you create without AI?</h2>
+  <p>
+    Imagine you need to write a short story, but AI is no longer available.
+    Start with this sentence:
+  </p>
+  <div class="quote">"One morning, the entire world forgot how to dream."</div>
+  <p>Continue the story using your own imagination. There is no correct answer.</p>
+  <textarea class="input-box" id="story" rows="5"
+    placeholder="Start writing your story here..."></textarea>
+  <div class="feedback" id="storyFeedback"></div>
+  <button onclick="submitStory()">[ SUBMIT MY THOUGHT ] →</button>
+</section>
+
+<!-- SCREEN 4: CRITICAL THINKING -->
+<section class="screen" id="s4">
+  <div class="eyebrow">DIAGNOSTIC TEST / 02</div>
+  <div class="question-number">ERROR 002 — CRITICAL THINKING FAILURE</div>
+  <h2>Do you question what you see?</h2>
+  <p>
+    An AI tool tells you:
+  </p>
+  <div class="quote">
+    "Drinking coffee improves everyone's memory by 80%."
+  </div>
+  <p>
+    The statement sounds convincing. What would you do before believing it?
+  </p>
+  <div class="options">
+    <button class="option" onclick="answer(this, 'critical', 0)">
+      A. Believe it because AI provided the information.
+    </button>
+    <button class="option" onclick="answer(this, 'critical', 1)">
+      B. Check reliable sources and question the evidence.
+    </button>
+    <button class="option" onclick="answer(this, 'critical', 2)">
+      C. Share it immediately because it sounds interesting.
+    </button>
+  </div>
+  <div class="feedback" id="criticalFeedback"></div>
+  <button id="criticalNext" style="display:none" onclick="go(5)">[ NEXT TEST ] →</button>
+</section>
+
+<!-- SCREEN 5: DECISION MAKING -->
+<section class="screen" id="s5">
+  <div class="eyebrow">DIAGNOSTIC TEST / 03</div>
+  <div class="question-number">ERROR 003 — INDEPENDENT JUDGMENT FAILURE</div>
+  <h2>Can you trust your own decisions?</h2>
+  <p>
+    You have two opportunities:
+  </p>
+  <div class="quote">
+    One is a safe choice that everyone recommends.
+    The other is a risky opportunity that genuinely excites you.
+  </div>
+  <p>What would you do?</p>
+  <div class="options">
+    <button class="option" onclick="answer(this, 'decision', 0)">
+      A. Choose what feels right based on my own values.
+    </button>
+    <button class="option" onclick="answer(this, 'decision', 1)">
+      B. Ask AI to decide for me.
+    </button>
+    <button class="option" onclick="answer(this, 'decision', 2)">
+      C. Avoid choosing because I am afraid of making mistakes.
+    </button>
+  </div>
+  <div class="feedback" id="decisionFeedback"></div>
+  <button id="decisionNext" style="display:none" onclick="go(6)">[ VIEW SYSTEM REPORT ] →</button>
+</section>
+
+<!-- SCREEN 6: REFLECTION -->
+<section class="screen" id="s6">
+  <div class="eyebrow">FINAL DIAGNOSTICS / REPORT</div>
+  <div class="status">SCAN COMPLETED</div>
+  <h2>System report:<br><span class="red">Human dependency.</span></h2>
+  <p>
+    You have completed the experiment. But the real question
+    was never whether you could survive without AI.
+  </p>
+  <div class="quote">
+    It was whether you still trust yourself when AI is no longer there to give you an answer.
+  </div>
+  <h3>What did you discover about yourself?</h3>
+  <textarea class="input-box" id="reflection" rows="4"
+    placeholder="I realized that..."></textarea>
+  <button onclick="go(7)">[ CONTINUE TO RECOVERY ] →</button>
+</section>
+
+<!-- SCREEN 7: KANT / RECOVERY -->
+<section class="screen" id="s7">
+  <div class="eyebrow">SYSTEM RECOVERY / FINAL MESSAGE</div>
+  <div class="status">HUMAN MODE ACTIVATED</div>
+  <h2>Maybe the system isn't <span class="red">broken.</span></h2>
+  <p>
+    Perhaps we have simply become too comfortable letting
+    something else think for us.
+  </p>
+  <div class="quote">
+    "Sapere Aude!"<br>
+    <span class="subtitle">Dare to know. Have the courage to use your own understanding.</span>
+  </div>
+  <p>
+    Immanuel Kant believed that enlightenment begins when
+    individuals have the courage to think independently.
+    Today, that idea matters more than ever.
+  </p>
+  <br>
+  <h3>AI should expand human potential, not replace it.</h3>
+  <br>
+  <h1 class="big-404" style="font-size:65px">404?</h1>
+  <h2 style="font-size:35px">THINKING<br>RESTORED.</h2>
+  <p>
+    You don't have to stop using AI.<br>
+    You just have to remember that you can think without it.
+  </p>
+  <button onclick="restart()">[ RESTART HUMAN MODE ]</button>
+</section>
+
+</main>
+
+<footer>
+  <span>PROJECT 404 // HUMAN MODE</span>
+  <span>AN EXPERIMENT IN INDEPENDENT THINKING</span>
+</footer>
+
+<script>
+let current = 1;
+let answers = { critical: null, decision: null };
+
+function go(n) {
+  document.getElementById('s' + current).classList.remove('active');
+  current = n;
+  document.getElementById('s' + current).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function submitStory() {
+  const story = document.getElementById('story').value.trim();
+  if (story.length < 10) {
+    document.getElementById('storyFeedback').textContent =
+      'ERROR: Please write a little more of your own story.';
+    return;
+  }
+  document.getElementById('storyFeedback').textContent =
+    'INPUT RECEIVED. Your imagination is still responding.';
+  setTimeout(() => go(4), 1000);
+}
+
+function answer(button, type, value) {
+  const parent = button.parentElement;
+  parent.querySelectorAll('button').forEach(b => b.classList.remove('selected'));
+  button.classList.add('selected');
+  answers[type] = value;
+
+  const feedback = document.getElementById(type + 'Feedback');
+  if (type === 'critical') {
+    feedback.textContent = value === 1
+      ? 'GOOD INSTINCT: You chose to question and verify information.'
+      : 'NOTICE: Consider why independent verification matters.';
+    document.getElementById('criticalNext').style.display = 'inline-block';
+  } else {
+    feedback.textContent = value === 0
+      ? 'GOOD INSTINCT: You considered your own values.'
+      : 'NOTICE: Consider the importance of owning your decisions.';
+    document.getElementById('decisionNext').style.display = 'inline-block';
+  }
+}
+
+function restart() {
+  answers = {critical:null, decision:null};
+  document.querySelectorAll('textarea').forEach(el => el.value = '');
+  document.querySelectorAll('.option').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.feedback').forEach(el => el.textContent = '');
+  document.getElementById('criticalNext').style.display = 'none';
+  document.getElementById('decisionNext').style.display = 'none';
+  go(1);
+}
+
+function updateClock() {
+  document.getElementById('clock').textContent =
+    new Date().toLocaleTimeString('en-US', {hour12:false}) + ' / SYSTEM ACTIVE';
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
