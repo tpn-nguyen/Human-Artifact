@@ -1210,6 +1210,127 @@
       color: #fff1f6;
     }
 
+    /* =========================
+       CONCLUSION (the point)
+    ========================= */
+
+    .conclusion {
+      padding: 34px 32px;
+      border-radius: 26px;
+      background: white;
+      border: 2px solid var(--pink);
+      box-shadow: 0 18px 45px rgba(184, 79, 118, .12);
+      margin-bottom: 16px;
+    }
+
+    .conc-tag {
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .conclusion h3 {
+      color: var(--dark-pink);
+      font-size: 32px;
+      margin-bottom: 14px;
+    }
+
+    .conc-lead {
+      color: var(--deep);
+      font-size: 18px;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+
+    .conc-lead strong {
+      color: var(--dark-pink);
+      background: var(--light-pink);
+      padding: 2px 8px;
+      border-radius: 8px;
+    }
+
+    .conc-steps {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .conc-step {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: #fff7fa;
+      border: 1px solid #f2d1dc;
+    }
+
+    .conc-step .n {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: white;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .conc-step strong {
+      display: block;
+      color: var(--dark-pink);
+      margin-bottom: 4px;
+    }
+
+    .conc-step p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    .conc-you {
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #fff0f5;
+      border-left: 4px solid var(--pink);
+      color: var(--deep);
+      line-height: 1.7;
+      font-size: 15px;
+      margin-bottom: 22px;
+    }
+
+    .conc-you b {
+      color: var(--dark-pink);
+    }
+
+    .conc-answer {
+      padding: 28px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #e88cab, #b84f76);
+      color: white;
+      text-align: center;
+    }
+
+    .conc-answer small {
+      display: block;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+      opacity: .9;
+      margin-bottom: 10px;
+    }
+
+    .conc-answer p {
+      font-size: 20px;
+      line-height: 1.6;
+      font-weight: bold;
+    }
+
     .rules {
       padding: 26px;
       border-radius: 22px;
@@ -1268,28 +1389,6 @@
       min-height: 22px;
     }
 
-    .final-q {
-      text-align: center;
-      padding: 34px 28px;
-      border-radius: 24px;
-      background: linear-gradient(135deg, #ffe7ef, #fff5f8);
-      border: 1px solid #f2d0db;
-      margin-bottom: 16px;
-    }
-
-    .final-q h3 {
-      color: var(--dark-pink);
-      font-size: 26px;
-      margin-bottom: 12px;
-    }
-
-    .final-q p {
-      color: var(--muted);
-      line-height: 1.7;
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
     /* =========================
        FOOTER
     ========================= */
@@ -1345,6 +1444,10 @@
       .boot {
         padding: 24px;
       }
+
+      .conclusion {
+        padding: 26px 22px;
+      }
     }
 
     @media (max-width: 500px) {
@@ -1360,6 +1463,14 @@
 
       .screen h2 {
         font-size: 26px;
+      }
+
+      .conclusion h3 {
+        font-size: 26px;
+      }
+
+      .conc-answer p {
+        font-size: 17px;
       }
 
       .tiles {
@@ -1462,7 +1573,8 @@
             when it will come back. You still have things to write, plan,
             and decide. You'll go through a warm-up and four everyday
             situations. There are no right answers. After each one you'll rate
-            how confident you feel in your own work.
+            how confident you feel in your own work. At the end, we'll pin down
+            what the real problem actually is.
           </p>
 
           <div class="blog-note">
@@ -1903,11 +2015,78 @@
             <p id="verdictText"></p>
           </div>
 
+          <!-- THE CONCLUSION -->
+
+          <div class="conclusion">
+
+            <div class="conc-tag">The point of all this</div>
+
+            <h3>So what's the real problem?</h3>
+
+            <p class="conc-lead">
+              It isn't that AI exists, and it isn't that AI is bad.
+              <strong>The problem is skipping the first attempt.</strong>
+              When we hand a question to AI before we've tried it ourselves,
+              we lose a little practice every time, and confidence only
+              comes from practice.
+            </p>
+
+            <div class="conc-steps">
+
+              <div class="conc-step">
+                <span class="n">1</span>
+                <div>
+                  <strong>The problem: quiet dependence</strong>
+                  <p>
+                    AI is so easy that "ask first" becomes the default. We stop
+                    noticing that we ever had a first idea of our own.
+                  </p>
+                </div>
+              </div>
+
+              <div class="conc-step">
+                <span class="n">2</span>
+                <div>
+                  <strong>Why it matters: skills fade when unused</strong>
+                  <p>
+                    Thinking is a skill. Kant said enlightenment begins with the
+                    courage to use your own understanding, and that courage needs
+                    something to stand on. While AI is there, the loss is
+                    invisible. When it disappears, we find out how much we still own.
+                  </p>
+                </div>
+              </div>
+
+              <div class="conc-step">
+                <span class="n">3</span>
+                <div>
+                  <strong>What to do: keep the first move</strong>
+                  <p>
+                    Think first, then ask. Use AI as a second opinion, not as
+                    your first brain.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="conc-you" id="concYou"></div>
+
+            <div class="conc-answer">
+              <small>So, can we still control the technology we create?</small>
+              <p>
+                Yes, as long as we can still do without it. Control doesn't start
+                with the technology. It starts with whether we can still make the
+                first move ourselves.
+              </p>
+            </div>
+
+          </div>
+
           <div class="rules">
-            <h3>Your personal rule: think first, then ask.</h3>
+            <h3>Your first move: think first, then ask.</h3>
             <p>
-              Using AI isn't the problem. Letting it replace your own thinking is.
-              Pick the habits you'd like to try:
+              Turn the answer into a habit. Pick the ones you'd like to try:
             </p>
             <div class="rule-chips">
               <button class="rule-chip" onclick="toggleRule(this)">Write my own first draft before opening AI</button>
@@ -1916,15 +2095,6 @@
               <button class="rule-chip" onclick="toggleRule(this)">Explain what I learned in my own words</button>
             </div>
             <div class="rule-summary" id="ruleSummary"></div>
-          </div>
-
-          <div class="final-q">
-            <h3>Do you still trust yourself?</h3>
-            <p>
-              Maybe the real challenge of <em>Sapere Aude</em> today isn't giving up
-              AI. It's learning how to use it without forgetting how to think
-              without it.
-            </p>
           </div>
 
           <div class="actions">
@@ -1988,6 +2158,7 @@
     const confLabels = ["Not at all", "A little", "Somewhat", "Fairly", "Very"];
     const predLabels = ["I'd really struggle", "It'd be hard", "Probably okay-ish", "Pretty well", "Easily fine"];
     const habitIcons = ["✉️", "💡", "📚", "📄", "🛒", "🔎", "🗓️", "🌐"];
+    const areaNames = ["writing", "planning", "judging information", "speaking in your own voice"];
 
     const aiMessages = [
       "AI is offline. It's just you now.",
@@ -2526,6 +2697,29 @@
       document.getElementById("verdictTitle").textContent = title;
       document.getElementById("verdictText").textContent = text + reachNote;
 
+      /* conclusion: personal takeaway */
+
+      const lowest = Math.min(...c);
+      const lowestIndex = c.indexOf(lowest);
+      let youText;
+
+      if (lowest >= 4) {
+        youText = "You felt solid in every situation. Your first move is to keep " +
+                  "it that way: keep trying first, especially when AI makes it tempting.";
+      } else {
+        youText = "Your lowest confidence was in " + areaNames[lowestIndex] +
+                  " (" + lowest + "/5). That's the best place to practice the first move: " +
+                  "next time, try it yourself before opening AI.";
+
+        if (state.reach >= 3) {
+          youText += " You also reached for the AI button " + state.reach +
+                     " times, a sign of how quickly the habit kicks in.";
+        }
+      }
+
+      document.getElementById("concYou").innerHTML = "<b>In your case:</b> ";
+      document.getElementById("concYou").appendChild(document.createTextNode(youText));
+
       /* shareable summary */
 
       lastSummary =
@@ -2533,7 +2727,8 @@
         'My self-trust score: ' + pct + '/100. ' +
         'I reached for the AI button ' + state.reach +
         (state.reach === 1 ? ' time' : ' times') + '. ' +
-        'Result: ' + title + '.';
+        'Result: ' + title + '. ' +
+        'My takeaway: the problem isn\'t AI, it\'s skipping the first attempt. Think first, then ask.';
 
       document.getElementById("copyBtn").textContent = "📋 Copy my result";
 
