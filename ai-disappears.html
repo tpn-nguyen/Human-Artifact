@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>404 · AI Not Found</title>
+  <title>What Happens When AI Disappears?</title>
 
   <style>
     * {
@@ -92,6 +92,121 @@
     }
 
     /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 620px;
+      padding: 80px 60px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255,255,255,.3), transparent 20%),
+        linear-gradient(135deg, #e88cab, #b84f76 55%, #442d38);
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 8px 15px;
+      border: 1px solid rgba(255,255,255,.4);
+      background: rgba(255,255,255,.14);
+      border-radius: 30px;
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 74px);
+      line-height: 1;
+      margin-bottom: 25px;
+      letter-spacing: -2px;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 650px;
+      line-height: 1.7;
+      color: #fff4f8;
+      margin-bottom: 32px;
+    }
+
+    .floating {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .circle1 { width: 300px; height: 300px; right: -80px; top: 60px; }
+    .circle2 { width: 170px; height: 170px; right: 230px; bottom: -50px; animation-delay: 1s; }
+    .circle3 { width: 70px; height: 70px; right: 80px; bottom: 90px; animation-delay: 2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* FAKE CHAT (hero) */
+
+    .fake-chat {
+      margin-top: 38px;
+      max-width: 520px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.3);
+      backdrop-filter: blur(6px);
+    }
+
+    .fake-chat .label {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: .8;
+      margin-bottom: 10px;
+    }
+
+    .typed {
+      min-height: 28px;
+      font-size: 17px;
+      font-family: "Courier New", monospace;
+    }
+
+    .typed::after {
+      content: "▍";
+      margin-left: 2px;
+      animation: blink 1s steps(2) infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .chat-error {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #ffd0dc;
+      opacity: 0;
+      transition: .3s;
+    }
+
+    .chat-error.show {
+      opacity: 1;
+    }
+
+    /* =========================
        BUTTONS
     ========================= */
 
@@ -102,28 +217,24 @@
       text-decoration: none;
       font-family: inherit;
       font-weight: bold;
-      font-size: 15px;
-      padding: 14px 26px;
+      font-size: 16px;
+      padding: 15px 28px;
       border-radius: 40px;
       background: var(--pink);
       color: white;
       transition: .3s;
     }
 
-    .btn:hover {
+    .btn:hover:not(:disabled) {
       background: var(--dark-pink);
       transform: translateY(-2px);
       box-shadow: 0 10px 25px rgba(184, 79, 118, .25);
     }
 
-    .btn.ghost {
-      background: var(--light-pink);
-      color: var(--dark-pink);
-    }
-
-    .btn.ghost:hover {
-      background: var(--pink);
-      color: white;
+    .btn:disabled {
+      background: #e8cfd8;
+      color: #fff;
+      cursor: not-allowed;
     }
 
     .btn.light {
@@ -131,336 +242,55 @@
       color: var(--dark-pink);
     }
 
-    .btn.light:hover {
+    .btn.light:hover:not(:disabled) {
       background: var(--light-pink);
     }
 
-    .btn.pulse {
-      animation: pulseBtn 1.4s ease-in-out infinite;
+    .btn.ghost {
+      background: var(--light-pink);
+      color: var(--dark-pink);
     }
 
-    @keyframes pulseBtn {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 107, 145, .55); }
-      50% { box-shadow: 0 0 0 12px rgba(217, 107, 145, 0); }
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    /* =========================
-       STAGE (fake browser)
-    ========================= */
-
-    .stage {
-      padding: 55px 50px 65px;
-      background:
-        radial-gradient(circle at 85% 10%, rgba(255,255,255,.7), transparent 25%),
-        linear-gradient(135deg, #ffe3ed, #fff5f8);
-    }
-
-    .stage-label {
-      text-align: center;
-      color: var(--pink);
-      font-weight: bold;
-      font-size: 13px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 26px;
-    }
-
-    .browser {
-      max-width: 860px;
-      margin: 0 auto;
-      border-radius: 22px;
-      background: white;
-      border: 1px solid #f0cad7;
-      box-shadow: 0 30px 70px rgba(184, 79, 118, .22);
-      overflow: hidden;
-    }
-
-    .browser-top {
-      display: flex;
-      align-items: flex-end;
-      gap: 18px;
-      padding: 12px 16px 0;
-      background: #fbe7ee;
-    }
-
-    .dots {
-      display: flex;
-      gap: 7px;
-      padding-bottom: 14px;
-    }
-
-    .dots i {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: #f5a8c0;
-      display: block;
-    }
-
-    .dots i:nth-child(2) { background: #e88cab; }
-    .dots i:nth-child(3) { background: #d96b91; }
-
-    .tab {
-      background: white;
-      padding: 10px 18px;
-      border-radius: 12px 12px 0 0;
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: bold;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 260px;
-    }
-
-    .tab span {
-      color: var(--red);
-    }
-
-    .url-bar {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 16px;
-      border-bottom: 1px solid #f6dde6;
-    }
-
-    .ctl {
-      color: #b79aa6;
-      font-size: 17px;
-      width: 22px;
-      text-align: center;
-    }
-
-    .ctl.spin {
-      display: inline-block;
-      animation: spin .9s linear;
-      color: var(--pink);
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    .url {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      padding: 0 16px;
-      border-radius: 20px;
-      background: #fff5f8;
-      border: 1px solid #f2ceda;
-      font-size: 14px;
-      color: var(--muted);
-      overflow: hidden;
-      white-space: nowrap;
-    }
-
-    .caret {
-      width: 2px;
-      height: 16px;
+    .btn.ghost:hover:not(:disabled) {
       background: var(--pink);
-      animation: blink 1s steps(2) infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .loadbar {
-      height: 3px;
-      width: 0;
-      background: linear-gradient(90deg, #f5a8c0, var(--dark-pink));
-    }
-
-    .loadbar.run {
-      animation: load .9s ease forwards;
-    }
-
-    @keyframes load {
-      0% { width: 0; opacity: 1; }
-      85% { width: 90%; opacity: 1; }
-      100% { width: 100%; opacity: 0; }
-    }
-
-    .browser-body {
-      padding: 55px 30px 50px;
-      text-align: center;
-    }
-
-    .http-tag {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 20px;
-      background: var(--light-pink);
-      color: var(--dark-pink);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      margin-bottom: 8px;
-    }
-
-    .big404 {
-      position: relative;
-      display: inline-block;
-      font-size: clamp(100px, 20vw, 200px);
-      font-weight: 900;
-      line-height: 1.05;
-      letter-spacing: -8px;
-      color: var(--dark-pink);
-      text-shadow: 0 12px 0 rgba(217, 107, 145, .15);
-    }
-
-    .big404::before,
-    .big404::after {
-      content: attr(data-text);
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 100%;
-      opacity: 0;
-    }
-
-    .big404::before { color: #7ad0d8; }
-    .big404::after { color: #ff7aa8; }
-
-    .big404.glitch::before {
-      opacity: .8;
-      animation: g1 .5s linear;
-    }
-
-    .big404.glitch::after {
-      opacity: .8;
-      animation: g2 .5s linear;
-    }
-
-    @keyframes g1 {
-      0% { transform: translate(0); clip-path: inset(0 0 0 0); }
-      20% { transform: translate(-8px, 3px); clip-path: inset(10% 0 55% 0); }
-      45% { transform: translate(7px, -3px); clip-path: inset(55% 0 12% 0); }
-      70% { transform: translate(-5px, 2px); clip-path: inset(30% 0 35% 0); }
-      100% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 0; }
-    }
-
-    @keyframes g2 {
-      0% { transform: translate(0); clip-path: inset(0 0 0 0); }
-      25% { transform: translate(8px, -2px); clip-path: inset(60% 0 8% 0); }
-      50% { transform: translate(-7px, 3px); clip-path: inset(8% 0 62% 0); }
-      75% { transform: translate(5px, -2px); clip-path: inset(40% 0 30% 0); }
-      100% { transform: translate(0); clip-path: inset(0 0 0 0); opacity: 0; }
-    }
-
-    .browser-body h1 {
-      font-size: clamp(30px, 5vw, 46px);
-      color: var(--deep);
-      margin: 4px 0 14px;
-      letter-spacing: -1px;
-    }
-
-    .browser-body .lead {
-      max-width: 560px;
-      margin: 0 auto 20px;
-      color: var(--muted);
-      line-height: 1.75;
-      font-size: 17px;
-    }
-
-    .err-code {
-      display: inline-block;
-      font-family: "Courier New", monospace;
-      font-size: 14px;
-      font-weight: bold;
-      color: var(--red);
-      background: #fdebef;
-      border: 1px solid #f2b8c4;
-      padding: 9px 16px;
-      border-radius: 12px;
-      margin-bottom: 26px;
-      transition: .3s;
-    }
-
-    .attempts {
-      margin-top: 18px;
-      font-size: 13px;
-      color: #a98b96;
-    }
-
-    .attempts b {
-      color: var(--dark-pink);
+      color: white;
     }
 
     /* =========================
-       SECTION HEADINGS
+       EXPERIENCE
     ========================= */
 
-    .sec-tag {
-      text-align: center;
-      color: var(--pink);
+    .experience {
+      padding: 65px 60px 75px;
+      scroll-margin-top: 80px;
+    }
+
+    .panel {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .progress-wrap {
+      margin-bottom: 35px;
+    }
+
+    .progress-label {
+      font-size: 13px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      letter-spacing: 3px;
-      font-size: 12px;
+      color: var(--pink);
       font-weight: bold;
       margin-bottom: 10px;
     }
 
-    .sec-title {
-      text-align: center;
-      color: var(--dark-pink);
-      font-size: 38px;
-      margin-bottom: 12px;
-    }
-
-    .sec-sub {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 40px;
-      color: var(--muted);
-      line-height: 1.7;
-      font-size: 17px;
-    }
-
-    /* =========================
-       TROUBLESHOOTING
-    ========================= */
-
-    .debug {
-      padding: 75px 60px;
-      scroll-margin-top: 70px;
-    }
-
-    .dprogress {
-      max-width: 820px;
-      margin: 0 auto 26px;
-    }
-
-    .dprog-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: bold;
-      color: var(--pink);
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .dtrack {
+    .progress {
       height: 8px;
       border-radius: 10px;
       background: #f8dce5;
       overflow: hidden;
     }
 
-    .dfill {
+    .progress-fill {
       height: 100%;
       width: 0;
       background: linear-gradient(90deg, #f5a8c0, var(--dark-pink));
@@ -468,321 +298,996 @@
       transition: width .5s ease;
     }
 
-    .dgrid {
-      max-width: 820px;
-      margin: 0 auto 26px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
+    .screen {
+      display: none;
     }
 
-    .dcard {
-      padding: 24px;
-      border-radius: 22px;
-      background: #fff7fa;
-      border: 2px solid #f2d1dc;
-      transition: .3s;
+    .screen.active {
+      display: block;
+      animation: appear .45s ease;
     }
 
-    .dcard.done {
-      background: var(--light-pink);
-      border-color: var(--pink);
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .dhead {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    .dicon {
-      font-size: 24px;
-    }
-
-    .dhead h3 {
-      flex: 1;
-      font-size: 17px;
+    .screen h2 {
       color: var(--dark-pink);
+      font-size: 32px;
+      margin-bottom: 12px;
     }
 
-    .chip {
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 20px;
-      background: #f3e3e9;
-      color: #a98b96;
-    }
-
-    .dcard.done .chip {
-      background: #e1f3ea;
-      color: var(--green);
-    }
-
-    .dcard p {
+    .screen > p {
       color: var(--muted);
-      line-height: 1.6;
-      font-size: 15px;
+      line-height: 1.7;
+      font-size: 17px;
+      margin-bottom: 22px;
+    }
+
+    .situation-tag {
+      display: inline-block;
+      background: var(--light-pink);
+      color: var(--dark-pink);
+      font-weight: bold;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 20px;
       margin-bottom: 14px;
     }
 
-    .d-input {
+    /* STATUS CARD (intro) */
+
+    .status-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: #fff0f5;
+      border: 1px solid #f2ceda;
+      margin-bottom: 25px;
+    }
+
+    .status-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--red);
+      flex-shrink: 0;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(210, 80, 107, .5); }
+      50% { box-shadow: 0 0 0 9px rgba(210, 80, 107, 0); }
+    }
+
+    .status-card strong {
+      color: var(--dark-pink);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .status-card span {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .blog-note {
+      padding: 22px 25px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe7ef, #fff5f8);
+      border: 1px solid #f2d0db;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .blog-note a {
+      color: var(--dark-pink);
+      font-weight: bold;
+    }
+
+    /* =========================
+       BOOT (shutdown sequence)
+    ========================= */
+
+    .boot {
+      padding: 36px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 80% 0%, #5c3a4b, #2d1b23 70%);
+      color: #f6dbe5;
+    }
+
+    .boot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .boot-title {
+      font-family: "Courier New", monospace;
+      letter-spacing: 3px;
+      font-size: 13px;
+      color: #ffb6cd;
+    }
+
+    .boot .mini-btn {
+      color: #ffb6cd;
+    }
+
+    .boot .mini-btn:hover {
+      background: rgba(255,255,255,.1);
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tile {
+      padding: 22px 10px;
+      border-radius: 18px;
+      text-align: center;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 32px;
+      transition: .6s;
+    }
+
+    .tile span {
+      display: block;
+      font-size: 13px;
+      margin-top: 8px;
+      color: #f6dbe5;
+      font-weight: bold;
+    }
+
+    .tile.flicker {
+      animation: flicker .5s steps(2) 2;
+    }
+
+    .tile.offline {
+      filter: grayscale(1);
+      opacity: .35;
+      transform: scale(.95);
+    }
+
+    .tile.offline span::after {
+      content: " · offline";
+      color: #ff9db5;
+    }
+
+    @keyframes flicker {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .15; }
+    }
+
+    .boot-log {
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      color: #d9bdc8;
+      min-height: 150px;
+    }
+
+    .boot-end {
+      display: none;
+      text-align: center;
+      padding-top: 18px;
+    }
+
+    .boot-end.show {
+      display: block;
+      animation: appear .9s ease;
+    }
+
+    .boot-end h2 {
+      color: #ffffff;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .boot-end p {
+      color: #d9bdc8;
+      line-height: 1.7;
+      max-width: 560px;
+      margin: 0 auto 24px;
+    }
+
+    /* AI BOX */
+
+    .ai-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding: 16px 20px;
+      border-radius: 18px;
+      background: #f6eef1;
+      border: 1px dashed #d9b6c4;
+      margin-bottom: 25px;
+    }
+
+    .ai-box-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: bold;
+      color: #8b6c79;
+      font-size: 14px;
+    }
+
+    .ai-box-head .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .ai-box-head em {
+      font-style: normal;
+      color: var(--red);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .ask-ai {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 25px;
+      background: #d9c7ce;
+      color: #fff;
+      transition: .2s;
+    }
+
+    .ask-ai:hover {
+      background: #c9b0ba;
+    }
+
+    .ask-ai.shake {
+      animation: shake .4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .ai-msg {
+      color: var(--dark-pink);
+      font-size: 14px;
+      font-weight: bold;
+      min-height: 18px;
+    }
+
+    /* REFLEX BADGE */
+
+    .reflex {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 150;
+      padding: 12px 18px;
+      border-radius: 30px;
+      background: var(--deep);
+      color: #ffd0dc;
+      font-size: 14px;
+      font-weight: bold;
+      box-shadow: 0 12px 30px rgba(68, 45, 56, .3);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: .4s;
+    }
+
+    .reflex.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reflex b {
+      color: white;
+      font-size: 16px;
+      margin-left: 4px;
+    }
+
+    .reflex.bump {
+      animation: bump .35s ease;
+    }
+
+    @keyframes bump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.18); }
+    }
+
+    /* FORM ELEMENTS */
+
+    .prompt-box {
+      padding: 22px 25px;
+      border-radius: 20px;
+      background: #fff0f5;
+      border: 1px solid #f2ceda;
+      margin-bottom: 20px;
+    }
+
+    .prompt-box p {
+      color: var(--deep);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    .words {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 14px 0 4px;
+    }
+
+    .word-chip {
+      padding: 9px 18px;
+      border-radius: 25px;
+      background: var(--pink);
+      color: white;
+      font-weight: bold;
+    }
+
+    .mini-btn {
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: bold;
+      background: transparent;
+      color: var(--dark-pink);
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 20px;
+      transition: .2s;
+    }
+
+    .mini-btn:hover {
+      background: var(--light-pink);
+    }
+
+    textarea,
+    input[type="text"] {
       width: 100%;
       font-family: inherit;
-      font-size: 15px;
-      padding: 13px 16px;
-      border-radius: 14px;
+      font-size: 16px;
+      line-height: 1.6;
+      padding: 16px 18px;
+      border-radius: 16px;
       border: 2px solid #f2ceda;
-      background: white;
+      background: #fffafc;
       color: var(--deep);
       outline: none;
       transition: .25s;
     }
 
-    .d-input:focus {
+    textarea {
+      min-height: 190px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
       border-color: var(--pink);
       box-shadow: 0 0 0 4px rgba(217, 107, 145, .12);
     }
 
-    /* CONSOLE */
-
-    .console {
-      max-width: 820px;
-      margin: 0 auto;
-      border-radius: 20px;
-      background: #2d1b23;
-      overflow: hidden;
-      box-shadow: 0 20px 50px rgba(68, 45, 56, .25);
-    }
-
-    .console-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: #3d2630;
-      color: #d9bdc8;
-      font-family: "Courier New", monospace;
+    .hint {
       font-size: 13px;
+      color: #a98b96;
+      margin-top: 6px;
+      margin-bottom: 22px;
     }
 
-    .console-top button {
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 12px;
+    .field-label {
       font-weight: bold;
-      color: #ffb6cd;
-      background: rgba(255,255,255,.08);
-      padding: 6px 12px;
-      border-radius: 14px;
-      transition: .2s;
-    }
-
-    .console-top button:hover {
-      background: rgba(255,255,255,.18);
-    }
-
-    .console-body {
-      padding: 20px 22px;
-      font-family: "Courier New", monospace;
-      font-size: 14px;
-      line-height: 1.9;
-      color: #f6dbe5;
-      min-height: 150px;
-      word-break: break-word;
-    }
-
-    .console-body .dim { color: #9b8089; }
-    .console-body .ok { color: #8fe0b5; font-weight: bold; }
-    .console-body .note { color: #ffb6cd; }
-
-    /* =========================
-       GAME
-    ========================= */
-
-    .arcade {
-      padding: 75px 60px;
-      background: var(--deep);
-      color: white;
-      scroll-margin-top: 70px;
-    }
-
-    .arcade .sec-tag { color: #ffb6cd; }
-    .arcade .sec-title { color: #ffd0dc; }
-    .arcade .sec-sub { color: #d9bdc8; }
-
-    .canvas-card {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 14px;
-      border-radius: 26px;
-      background: #fff5f8;
-      box-shadow: 0 20px 60px rgba(0,0,0,.3);
-    }
-
-    #game {
+      color: var(--dark-pink);
+      margin-bottom: 10px;
       display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 18px;
-      cursor: pointer;
-      touch-action: manipulation;
     }
 
-    .game-stats {
-      max-width: 800px;
-      margin: 18px auto 0;
+    /* THINK-FIRST PAUSE */
+
+    .think-wrap {
+      position: relative;
+    }
+
+    .think-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
       display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 14px;
-      color: #d9bdc8;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-radius: 16px;
+      background: rgba(255, 245, 248, .95);
+      border: 2px dashed #f2ceda;
+      text-align: center;
+      padding: 16px;
+      transition: opacity .6s;
     }
 
-    .game-stats b {
-      color: #ffd0dc;
+    .think-overlay.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .think-overlay strong {
+      color: var(--dark-pink);
       font-size: 18px;
     }
 
-    .game-msg {
-      max-width: 800px;
-      margin: 14px auto 0;
+    .think-overlay span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .ring {
+      position: relative;
+      width: 84px;
+      height: 84px;
+    }
+
+    .ring svg {
+      transform: rotate(-90deg);
+    }
+
+    .ring-num {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: bold;
+      color: var(--dark-pink);
+    }
+
+    /* BUDGET */
+
+    .budget-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 60px;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f8e3ea;
+    }
+
+    .budget-row label {
+      font-weight: bold;
+      color: var(--deep);
+    }
+
+    .budget-row output {
+      text-align: right;
+      font-weight: bold;
+      color: var(--dark-pink);
+    }
+
+    .stack {
+      display: flex;
+      height: 28px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8dce5;
+      margin-top: 22px;
+    }
+
+    .stack div {
+      height: 100%;
+      transition: width .3s;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .legend i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+
+    .remaining {
+      margin: 18px 0 22px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: #fff0f5;
+      border: 1px solid #f2ceda;
+      color: var(--dark-pink);
+      font-weight: bold;
       text-align: center;
+      transition: .3s;
+    }
+
+    .remaining.ok {
+      background: #e9f6ef;
+      border-color: #b8e0cb;
+      color: var(--green);
+    }
+
+    .remaining.over {
+      background: #fdebef;
+      border-color: #f2b8c4;
+      color: var(--red);
+    }
+
+    .curveball {
+      display: none;
+      margin: 4px 0 24px;
+      padding: 24px 26px;
+      border-radius: 22px;
+      background: var(--deep);
+      color: white;
+    }
+
+    .curveball.show {
+      display: block;
+      animation: appear .45s ease;
+    }
+
+    .curveball small {
+      color: #ffb6cd;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .curveball h3 {
+      color: #ffd0dc;
+      margin: 6px 0 8px;
+      font-size: 22px;
+    }
+
+    .curveball > p {
+      color: #d9bdc8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .curveball .option {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.2);
+      color: #fff;
+    }
+
+    .curveball .option:hover {
+      border-color: #ffb6cd;
+    }
+
+    .curveball .option:has(input:checked) {
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+
+    /* RANGE */
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--pink);
+      cursor: pointer;
+    }
+
+    .confidence {
+      margin-top: 28px;
+      padding: 22px 25px;
+      border-radius: 20px;
+      background: #fff7fa;
+      border: 1px solid #f2d1dc;
+    }
+
+    .confidence .field-label {
+      margin-bottom: 14px;
+    }
+
+    .conf-value {
+      margin-top: 8px;
+      text-align: center;
+      font-weight: bold;
+      color: var(--dark-pink);
+    }
+
+    .conf-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #a98b96;
+      margin-top: 4px;
+    }
+
+    /* CLAIMS / OPTIONS */
+
+    .claims {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .claim {
+      padding: 24px;
+      border-radius: 20px;
+      background: #fff0f5;
+      border: 1px solid #f2ceda;
+    }
+
+    .claim strong {
+      display: block;
+      color: var(--pink);
+      letter-spacing: 2px;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .claim p {
+      line-height: 1.6;
+      color: var(--deep);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .options.row {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .options.grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      border: 2px solid #f2ceda;
+      background: #fffafc;
+      cursor: pointer;
+      transition: .25s;
+      color: var(--deep);
+    }
+
+    .option:hover {
+      border-color: var(--pink);
+    }
+
+    .option:has(input:checked) {
+      border-color: var(--pink);
+      background: var(--light-pink);
+    }
+
+    .option input {
+      accent-color: var(--pink);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .reveal {
+      display: none;
+      margin-top: 22px;
+      padding: 22px 25px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ffe7ef, #fff5f8);
+      border: 1px solid #f2d0db;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .reveal.show {
+      display: block;
+      animation: appear .4s ease;
+    }
+
+    .reveal strong {
+      color: var(--dark-pink);
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================
+       RESULTS
+    ========================= */
+
+    .report {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .gauge-card {
+      padding: 24px 20px 20px;
+      border-radius: 22px;
+      background: #fff0f5;
+      border: 1px solid #f2ceda;
+      text-align: center;
+    }
+
+    .gauge {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .gauge-num {
+      font-size: 42px;
+      font-weight: bold;
+      fill: var(--dark-pink);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .gauge-cap {
+      font-size: 10px;
+      fill: #a98b96;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    #gaugeFill {
+      transition: stroke-dashoffset 1.4s ease;
+    }
+
+    .gauge-sub {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 6px;
+    }
+
+    .side-stats {
+      display: grid;
+      gap: 16px;
+    }
+
+    .stat {
+      padding: 22px;
+      border-radius: 20px;
+      background: #fff0f5;
+      border: 1px solid #f2ceda;
+      text-align: center;
+    }
+
+    .stat .num {
+      font-size: 40px;
+      font-weight: bold;
+      color: var(--dark-pink);
+    }
+
+    .stat .cap {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .fp-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .fp {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      background: #f6eef1;
+      filter: grayscale(1);
+      opacity: .4;
+    }
+
+    .fp.on {
+      background: var(--light-pink);
+      border: 1px solid var(--pink);
+      filter: none;
+      opacity: 1;
+    }
+
+    .bars {
+      padding: 24px 26px;
+      border-radius: 20px;
+      background: #fff7fa;
+      border: 1px solid #f2d1dc;
+      margin-bottom: 16px;
+    }
+
+    .bars h4 {
+      color: var(--dark-pink);
+      font-size: 18px;
+      margin-bottom: 6px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 50px;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0;
+      font-weight: bold;
+      color: var(--deep);
+      font-size: 15px;
+    }
+
+    .bar-track {
+      height: 14px;
+      border-radius: 10px;
+      background: #f8dce5;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #f5a8c0, var(--dark-pink));
+      border-radius: 10px;
+      transition: width .9s ease;
+    }
+
+    .bar-fill.alt {
+      background: linear-gradient(90deg, #9a7a88, var(--deep));
+    }
+
+    .bar-val {
+      text-align: right;
+      color: var(--dark-pink);
+    }
+
+    .bar-note {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #f0cad7;
+    }
+
+    .verdict {
+      padding: 32px;
+      border-radius: 24px;
+      color: white;
+      background: linear-gradient(135deg, #e88cab, #b84f76);
+      margin-bottom: 16px;
+    }
+
+    .verdict small {
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: .85;
+      font-size: 12px;
+    }
+
+    .verdict h3 {
+      font-size: 30px;
+      margin: 8px 0 12px;
+    }
+
+    .verdict p {
+      line-height: 1.7;
+      color: #fff1f6;
+    }
+
+    .rules {
+      padding: 26px;
+      border-radius: 22px;
+      background: var(--deep);
+      color: white;
+      margin-bottom: 16px;
+    }
+
+    .rules h3 {
+      color: #ffb6cd;
+      margin-bottom: 6px;
+      font-size: 22px;
+    }
+
+    .rules > p {
+      color: #d9bdc8;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      font-size: 15px;
+    }
+
+    .rule-chips {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-chip {
+      text-align: left;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.07);
+      color: #f6dbe5;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .rule-chip:hover {
+      background: rgba(255,255,255,.14);
+    }
+
+    .rule-chip.selected {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: white;
+      font-weight: bold;
+    }
+
+    .rule-summary {
+      margin-top: 16px;
       color: #ffb6cd;
       font-weight: bold;
       min-height: 22px;
     }
 
-    /* =========================
-       STATUS CODES
-    ========================= */
-
-    .codes {
-      padding: 75px 60px;
-      background: linear-gradient(135deg, #ffe3ed, #fff8fa);
-    }
-
-    .code-grid {
-      max-width: 900px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .code-card {
-      position: relative;
-      padding: 26px 16px 22px;
-      border-radius: 22px;
-      background: white;
-      border: 2px solid #f2d1dc;
+    .final-q {
       text-align: center;
-      cursor: pointer;
-      font-family: inherit;
-      color: var(--deep);
-      transition: .3s;
+      padding: 34px 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ffe7ef, #fff5f8);
+      border: 1px solid #f2d0db;
+      margin-bottom: 16px;
     }
 
-    .code-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 16px 35px rgba(184, 79, 118, .15);
-    }
-
-    .code-card.selected {
-      border-color: var(--pink);
-      background: var(--light-pink);
-      transform: translateY(-6px);
-    }
-
-    .code-num {
-      display: block;
-      font-size: 38px;
-      font-weight: 900;
+    .final-q h3 {
       color: var(--dark-pink);
-      letter-spacing: -1px;
+      font-size: 26px;
+      margin-bottom: 12px;
     }
 
-    .code-name {
-      display: block;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #a98b96;
-      margin: 4px 0 12px;
-    }
-
-    .code-text {
-      display: block;
-      font-size: 14px;
-      line-height: 1.55;
+    .final-q p {
       color: var(--muted);
-    }
-
-    .code-badge {
-      position: absolute;
-      top: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      padding: 4px 12px;
-      border-radius: 20px;
-      background: var(--green);
-      color: white;
-      font-size: 11px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-
-    .code-result {
-      max-width: 900px;
-      margin: 24px auto 0;
-      min-height: 26px;
-      text-align: center;
-      font-weight: bold;
-      color: var(--dark-pink);
-      font-size: 17px;
-    }
-
-    /* =========================
-       FINAL
-    ========================= */
-
-    .final {
-      padding: 90px 50px;
-      text-align: center;
-      color: white;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(255,255,255,.2), transparent 20%),
-        linear-gradient(135deg, #e88cab, #b84f76);
-    }
-
-    .final h2 {
-      font-size: clamp(34px, 6vw, 56px);
-      margin-bottom: 22px;
-      letter-spacing: -1px;
-    }
-
-    .final p {
-      max-width: 700px;
-      margin: 0 auto 14px;
-      font-size: 19px;
-      line-height: 1.75;
-      color: #fff1f6;
-    }
-
-    .final .btn-row {
-      margin-top: 34px;
-    }
-
-    .final a.blog {
-      color: white;
-      font-weight: bold;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 auto;
     }
 
     /* =========================
@@ -813,20 +1318,23 @@
     ========================= */
 
     @media (max-width: 800px) {
-      .stage,
-      .debug,
-      .arcade,
-      .codes {
-        padding-left: 22px;
-        padding-right: 22px;
+      .hero,
+      .experience {
+        padding: 45px 25px;
       }
 
-      .dgrid {
+      .claims,
+      .report,
+      .options.grid2 {
         grid-template-columns: 1fr;
       }
 
-      .code-grid {
-        grid-template-columns: 1fr 1fr;
+      .budget-row {
+        grid-template-columns: 1fr 55px;
+      }
+
+      .budget-row label {
+        grid-column: 1 / -1;
       }
 
       .nav a {
@@ -834,16 +1342,8 @@
         font-size: 12px;
       }
 
-      .browser-body {
-        padding: 40px 18px 40px;
-      }
-
-      .sec-title {
-        font-size: 30px;
-      }
-
-      .tab {
-        max-width: 150px;
+      .boot {
+        padding: 24px;
       }
     }
 
@@ -854,16 +1354,28 @@
         border-radius: 25px;
       }
 
-      .stage {
-        padding-top: 35px;
+      .hero {
+        min-height: 520px;
       }
 
-      .code-grid {
-        grid-template-columns: 1fr;
+      .screen h2 {
+        font-size: 26px;
       }
 
-      .final {
-        padding: 60px 22px;
+      .tiles {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .bar-row {
+        grid-template-columns: 80px 1fr 42px;
+        font-size: 13px;
+      }
+
+      .reflex {
+        right: 12px;
+        bottom: 12px;
+        font-size: 12px;
+        padding: 10px 14px;
       }
     }
   </style>
@@ -884,246 +1396,546 @@
   <main class="container">
 
     <!-- =========================
-         STAGE: THE 404 PAGE
+         HERO
     ========================= -->
 
-    <section class="stage">
+    <section class="hero">
 
-      <div class="stage-label">Human Artifact · Part 3</div>
+      <div class="floating circle1"></div>
+      <div class="floating circle2"></div>
+      <div class="floating circle3"></div>
 
-      <div class="browser">
+      <div class="hero-content">
 
-        <div class="browser-top">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <div class="tab"><span>⚠</span> 404 · AI not found</div>
+        <div class="tag">Human Artifact · Part 3</div>
+
+        <h1>What Happens When AI Disappears?</h1>
+
+        <p>
+          We ask whether we can trust AI. But there is another question
+          that is harder to answer: do we still trust ourselves?
+        </p>
+
+        <a href="#experience" class="btn light">Begin the experiment ↓</a>
+
+        <div class="fake-chat" aria-hidden="true">
+          <div class="label">✨ AI Assistant</div>
+          <div class="typed" id="heroTyped"></div>
+          <div class="chat-error" id="heroError">⚠ Connection lost. Please think for yourself.</div>
         </div>
 
-        <div class="url-bar">
-          <span class="ctl">←</span>
-          <span class="ctl">→</span>
-          <span class="ctl" id="reloadIcon">↻</span>
-          <div class="url">
-            <span>🔒</span>
-            <span id="urlText"></span>
-            <span class="caret"></span>
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         EXPERIENCE
+    ========================= -->
+
+    <section class="experience" id="experience">
+
+      <div class="panel">
+
+        <div class="progress-wrap">
+          <div class="progress-label" id="plabel">Before we begin</div>
+          <div class="progress"><div class="progress-fill" id="pfill"></div></div>
+        </div>
+
+
+        <!-- INTRO -->
+
+        <div class="screen active" id="screen-intro">
+
+          <div class="status-card">
+            <div class="status-dot"></div>
+            <div>
+              <strong>A strange morning is about to begin</strong>
+              <span>Something is about to go wrong with the tools you rely on.</span>
+            </div>
           </div>
-        </div>
 
-        <div class="loadbar" id="loadbar"></div>
+          <h2>Imagine it's tomorrow morning.</h2>
 
-        <div class="browser-body">
-
-          <div class="http-tag">HTTP ERROR</div>
-
-          <div class="big404" id="big404" data-text="404">404</div>
-
-          <h1>AI not found</h1>
-
-          <p class="lead">
-            The assistant you were looking for has disappeared. It may have
-            been removed, renamed, or is temporarily out of reach. Or maybe
-            the answer was never on the server in the first place.
+          <p>
+            Every AI tool you normally use stops working, and nobody knows
+            when it will come back. You still have things to write, plan,
+            and decide. You'll go through a warm-up and four everyday
+            situations. There are no right answers. After each one you'll rate
+            how confident you feel in your own work.
           </p>
 
-          <div class="err-code" id="errMsg">ERR_ANSWER_NOT_FOUND</div>
-
-          <div class="btn-row">
-            <button class="btn" id="retryBtn" onclick="retry()">↻ Try again</button>
-            <a class="btn ghost" id="troubleBtn" href="#debug">🔧 Troubleshoot</a>
+          <div class="blog-note">
+            This page grew out of a question from my dev blog, inspired by Kant's
+            idea of <em>Sapere Aude</em> ("dare to think for yourself"):
+            what if we become so dependent on AI that we forget how to function
+            without it?
+            <a href="https://fiona27nguyen.substack.com/p/what-happens-when-ai-disappears"
+               target="_blank" rel="noopener noreferrer">Read the blog post →</a>
           </div>
 
-          <div class="attempts">Attempts: <b id="attemptNum">0</b></div>
+          <button class="btn" onclick="showScreen('boot')">Turn off the AI →</button>
 
         </div>
 
-      </div>
 
-    </section>
+        <!-- BOOT: SHUTDOWN SEQUENCE -->
 
+        <div class="screen" id="screen-boot">
 
-    <!-- =========================
-         TROUBLESHOOTING
-    ========================= -->
+          <div class="boot">
 
-    <section class="debug" id="debug">
+            <div class="boot-top">
+              <div class="boot-title">SYSTEM · SHUTTING DOWN AI</div>
+              <button class="mini-btn" onclick="skipBoot()">Skip →</button>
+            </div>
 
-      <div class="sec-tag">How to fix this error</div>
-      <h2 class="sec-title">Troubleshooting</h2>
-      <p class="sec-sub">
-        Real 404 pages tell you to check your connection. This one asks you
-        to check your thinking. Try each step, and watch the log below.
-      </p>
+            <div class="tiles">
+              <div class="tile" data-name="Chatbot">💬<span>Chatbot</span></div>
+              <div class="tile" data-name="Writing assistant">✍️<span>Writer</span></div>
+              <div class="tile" data-name="Smart maps">🗺️<span>Maps</span></div>
+              <div class="tile" data-name="Recommendations">🎵<span>Feed</span></div>
+              <div class="tile" data-name="Email auto-reply">📧<span>Email</span></div>
+              <div class="tile" data-name="Instant answers">🔎<span>Answers</span></div>
+            </div>
 
-      <div class="dprogress">
-        <div class="dprog-label">
-          <span>Debugging</span>
-          <b id="dCount">0 / 4</b>
-        </div>
-        <div class="dtrack"><div class="dfill" id="dFill"></div></div>
-      </div>
+            <div class="boot-log" id="bootLog"></div>
 
-      <div class="dgrid">
+            <div class="boot-end" id="bootEnd">
+              <h2>Welcome to the quiet.</h2>
+              <p>
+                Nothing is broken. The tools are simply gone, and everything
+                that comes next is up to you.
+              </p>
+              <button class="btn" onclick="showScreen('habits')">Continue →</button>
+            </div>
 
-        <div class="dcard">
-          <div class="dhead">
-            <span class="dicon">🔌</span>
-            <h3>1. Check your question</h3>
-            <span class="chip">pending</span>
           </div>
-          <p>Think of the last thing you asked an AI. Rewrite it in your own words.</p>
-          <input type="text" class="d-input" data-fn="rewrite_question"
-                 placeholder="What I was really asking…">
+
         </div>
 
-        <div class="dcard">
-          <div class="dhead">
-            <span class="dicon">🧹</span>
-            <h3>2. Clear your cache</h3>
-            <span class="chip">pending</span>
+
+        <!-- HABITS: WARM-UP -->
+
+        <div class="screen" id="screen-habits">
+
+          <span class="situation-tag">🌱 Warm-up</span>
+
+          <h2>First, a quick honest check.</h2>
+
+          <p>
+            Which of these do you usually do with the help of AI?
+            (Pick any, or none.)
+          </p>
+
+          <div class="options grid2">
+            <label class="option"><input type="checkbox" class="habit" value="0"> ✉️ Writing messages or emails</label>
+            <label class="option"><input type="checkbox" class="habit" value="1"> 💡 Brainstorming ideas</label>
+            <label class="option"><input type="checkbox" class="habit" value="2"> 📚 Homework and studying</label>
+            <label class="option"><input type="checkbox" class="habit" value="3"> 📄 Summarizing things to read</label>
+            <label class="option"><input type="checkbox" class="habit" value="4"> 🛒 Deciding what to buy or do</label>
+            <label class="option"><input type="checkbox" class="habit" value="5"> 🔎 Fact-checking something</label>
+            <label class="option"><input type="checkbox" class="habit" value="6"> 🗓️ Planning my day</label>
+            <label class="option"><input type="checkbox" class="habit" value="7"> 🌐 Translating or checking grammar</label>
           </div>
-          <p>Name one thing you believe about technology that you've never actually checked.</p>
-          <input type="text" class="d-input" data-fn="clear_cache"
-                 placeholder="I've always assumed that…">
-        </div>
 
-        <div class="dcard">
-          <div class="dhead">
-            <span class="dicon">🧑‍🤝‍🧑</span>
-            <h3>3. Contact a human</h3>
-            <span class="chip">pending</span>
+          <div class="confidence" style="margin-top: 4px;">
+            <label class="field-label" for="pred">
+              Be honest: how well do you think you'd manage a day without AI?
+            </label>
+            <input type="range" id="pred" min="1" max="5" step="1" value="3">
+            <div class="conf-scale"><span>I'd struggle</span><span>Easily fine</span></div>
+            <div class="conf-value" id="predLabel"></div>
           </div>
-          <p>Who is one person you could ask instead of a machine? What would you ask?</p>
-          <input type="text" class="d-input" data-fn="ask_a_human"
-                 placeholder="I could ask…">
-        </div>
 
-        <div class="dcard">
-          <div class="dhead">
-            <span class="dicon">🔁</span>
-            <h3>4. Restart your curiosity</h3>
-            <span class="chip">pending</span>
+          <div class="actions">
+            <button class="btn" onclick="showScreen('s1')">Start the situations →</button>
           </div>
-          <p>Before looking anything up: what do you think the answer to your question is?</p>
-          <input type="text" class="d-input" data-fn="restart_curiosity"
-                 placeholder="My best guess is…">
+
         </div>
 
-      </div>
 
-      <div class="console">
-        <div class="console-top">
-          <span>debug.log</span>
-          <button id="copyLog" onclick="copyLog(this)">Copy log</button>
+        <!-- SITUATION 1: WRITING -->
+
+        <div class="screen" id="screen-s1">
+
+          <span class="situation-tag">✍️ Situation 1 · Writing</span>
+
+          <h2>Write the first lines of a story.</h2>
+
+          <p>
+            You'd normally ask an AI for a draft. Today, it's just you.
+          </p>
+
+          <div class="ai-box">
+            <div class="ai-box-head"><span class="dot"></span> AI Assistant <em>offline</em></div>
+            <button class="ask-ai" onclick="askAI(this)">✨ Ask AI</button>
+            <span class="ai-msg" aria-live="polite"></span>
+          </div>
+
+          <div class="prompt-box">
+            <p>Use all three words in the opening of a story (2 or more sentences):</p>
+            <div class="words">
+              <span id="words" style="display:contents"></span>
+              <button class="mini-btn" onclick="newWords()">🎲 New words</button>
+            </div>
+          </div>
+
+          <div class="think-wrap">
+
+            <div class="think-overlay" id="thinkOverlay">
+              <div class="ring">
+                <svg width="84" height="84" viewBox="0 0 84 84">
+                  <circle cx="42" cy="42" r="34" fill="none" stroke="#f8dce5" stroke-width="7"></circle>
+                  <circle id="thinkArc" cx="42" cy="42" r="34" fill="none" stroke="#d96b91"
+                          stroke-width="7" stroke-linecap="round"
+                          stroke-dasharray="213.63" stroke-dashoffset="0"></circle>
+                </svg>
+                <div class="ring-num" id="thinkNum">8</div>
+              </div>
+              <strong>Think first.</strong>
+              <span>Take a moment in silence. Your first idea is already in there.</span>
+            </div>
+
+            <textarea id="story" placeholder="Once upon a time..." disabled></textarea>
+
+          </div>
+
+          <div class="hint" id="storyCount">0 / 40 characters minimum</div>
+
+          <div class="confidence">
+            <label class="field-label" for="conf1">How confident are you in what you wrote?</label>
+            <input type="range" id="conf1" min="1" max="5" step="1" value="3">
+            <div class="conf-scale"><span>Not at all</span><span>Very</span></div>
+            <div class="conf-value" id="confLabel1"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="next1" disabled onclick="showScreen('s2')">Next situation →</button>
+          </div>
+
         </div>
-        <div class="console-body" id="consoleBody"></div>
-      </div>
-
-    </section>
 
 
-    <!-- =========================
-         OFFLINE GAME
-    ========================= -->
+        <!-- SITUATION 2: PROBLEM SOLVING -->
 
-    <section class="arcade" id="arcade">
+        <div class="screen" id="screen-s2">
 
-      <div class="sec-tag">Offline mode</div>
-      <h2 class="sec-title">No connection? Play while you think.</h2>
-      <p class="sec-sub">
-        Problems keep coming, and there's no AI to solve them. Jump over each
-        one yourself. Press <b>Space</b> or <b>↑</b>, or tap the game.
-      </p>
+          <span class="situation-tag">🧮 Situation 2 · Problem solving</span>
 
-      <div class="canvas-card">
-        <canvas id="game" width="760" height="240"></canvas>
-      </div>
+          <h2>Plan your week with $50.</h2>
 
-      <div class="game-stats">
-        <span>Problems solved: <b id="gScore">0</b></span>
-        <span>Best: <b id="gBest">0</b></span>
-      </div>
+          <p>
+            No budgeting app, no AI planner. Decide where every dollar goes.
+          </p>
 
-      <div class="game-msg" id="gameMsg"></div>
+          <div class="ai-box">
+            <div class="ai-box-head"><span class="dot"></span> AI Assistant <em>offline</em></div>
+            <button class="ask-ai" onclick="askAI(this)">✨ Ask AI</button>
+            <span class="ai-msg" aria-live="polite"></span>
+          </div>
 
-    </section>
+          <div>
+            <div class="budget-row">
+              <label for="b1">🍜 Food</label>
+              <input type="range" class="bslider" id="b1" min="0" max="50" step="1" value="0">
+              <output>$0</output>
+            </div>
+            <div class="budget-row">
+              <label for="b2">🚌 Transport</label>
+              <input type="range" class="bslider" id="b2" min="0" max="50" step="1" value="0">
+              <output>$0</output>
+            </div>
+            <div class="budget-row">
+              <label for="b3">📚 Study supplies</label>
+              <input type="range" class="bslider" id="b3" min="0" max="50" step="1" value="0">
+              <output>$0</output>
+            </div>
+            <div class="budget-row">
+              <label for="b4">🎬 Fun</label>
+              <input type="range" class="bslider" id="b4" min="0" max="50" step="1" value="0">
+              <output>$0</output>
+            </div>
+            <div class="budget-row">
+              <label for="b5">💰 Savings</label>
+              <input type="range" class="bslider" id="b5" min="0" max="50" step="1" value="0">
+              <output>$0</output>
+            </div>
+          </div>
+
+          <div class="stack" id="stack"></div>
+          <div class="legend" id="legend"></div>
+
+          <div class="remaining" id="remaining">$50 left to assign</div>
+
+          <div class="curveball" id="curveball">
+            <small>⚡ Curveball</small>
+            <h3>A friend invites you to dinner. It's $12.</h3>
+            <p>Your plan is already balanced, so something has to give. What do you do?</p>
+            <div class="options" style="margin-bottom:0">
+              <label class="option"><input type="radio" name="curve" value="Food"> Cut from Food</label>
+              <label class="option"><input type="radio" name="curve" value="Transport"> Cut from Transport</label>
+              <label class="option"><input type="radio" name="curve" value="Study supplies"> Cut from Study supplies</label>
+              <label class="option"><input type="radio" name="curve" value="Fun"> Cut from Fun</label>
+              <label class="option"><input type="radio" name="curve" value="Savings"> Cut from Savings</label>
+              <label class="option"><input type="radio" name="curve" value="Say no"> Say no to dinner</label>
+            </div>
+          </div>
+
+          <div class="confidence">
+            <label class="field-label" for="conf2">How confident are you in your plan?</label>
+            <input type="range" id="conf2" min="1" max="5" step="1" value="3">
+            <div class="conf-scale"><span>Not at all</span><span>Very</span></div>
+            <div class="conf-value" id="confLabel2"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="next2" disabled onclick="showScreen('s3')">Next situation →</button>
+          </div>
+
+        </div>
 
 
-    <!-- =========================
-         STATUS CODES
-    ========================= -->
+        <!-- SITUATION 3: JUDGMENT -->
 
-    <section class="codes">
+        <div class="screen" id="screen-s3">
 
-      <div class="sec-tag">Status codes</div>
-      <h2 class="sec-title">Which code do you want to live by?</h2>
-      <p class="sec-sub">
-        Every page ends in a status code. Pick the one that sounds most like
-        how you want to use AI.
-      </p>
+          <span class="situation-tag">🔍 Situation 3 · Judgment</span>
 
-      <div class="code-grid">
+          <h2>Two claims. Which one do you trust?</h2>
 
-        <button class="code-card" onclick="pickCode(this, 0)">
-          <span class="code-badge">AIM FOR THIS</span>
-          <span class="code-num">200</span>
-          <span class="code-name">OK</span>
-          <span class="code-text">I thought first, then asked. AI is a tool in my hands.</span>
-        </button>
+          <p>
+            You scroll past these two statements. You don't know who wrote
+            either one, and you can't ask an AI to fact-check them.
+          </p>
 
-        <button class="code-card" onclick="pickCode(this, 1)">
-          <span class="code-num">301</span>
-          <span class="code-name">Moved Permanently</span>
-          <span class="code-text">I handed my thinking to someone else and forgot where I left it.</span>
-        </button>
+          <div class="ai-box">
+            <div class="ai-box-head"><span class="dot"></span> AI Assistant <em>offline</em></div>
+            <button class="ask-ai" onclick="askAI(this)">✨ Ask AI</button>
+            <span class="ai-msg" aria-live="polite"></span>
+          </div>
 
-        <button class="code-card" onclick="pickCode(this, 2)">
-          <span class="code-num">404</span>
-          <span class="code-name">Not Found</span>
-          <span class="code-text">The answer isn't out there. It has to come from me.</span>
-        </button>
+          <div class="claims">
+            <div class="claim">
+              <strong>Claim A</strong>
+              <p>"Humans only use 10% of their brains. Unlock the other 90% and your potential is unlimited."</p>
+            </div>
+            <div class="claim">
+              <strong>Claim B</strong>
+              <p>"Brain imaging shows activity across virtually the whole brain. Different regions are active at different times."</p>
+            </div>
+          </div>
 
-        <button class="code-card" onclick="pickCode(this, 3)">
-          <span class="code-num">503</span>
-          <span class="code-name">Service Unavailable</span>
-          <span class="code-text">AI is down, and so am I.</span>
-        </button>
+          <span class="field-label">Which claim do you trust more?</span>
+          <div class="options row">
+            <label class="option"><input type="radio" name="trust" value="A"> Claim A</label>
+            <label class="option"><input type="radio" name="trust" value="B"> Claim B</label>
+            <label class="option"><input type="radio" name="trust" value="?"> Not sure</label>
+          </div>
 
-      </div>
+          <span class="field-label">What would you do to check? (pick any)</span>
+          <div class="options">
+            <label class="option"><input type="checkbox" class="verify"> Look for who wrote it</label>
+            <label class="option"><input type="checkbox" class="verify"> Compare with other sources</label>
+            <label class="option"><input type="checkbox" class="verify"> Look for the original research</label>
+            <label class="option"><input type="checkbox" class="verify"> Ask a teacher or someone who knows</label>
+            <label class="option"><input type="checkbox" class="verify"> Go with my gut feeling</label>
+            <label class="option"><input type="checkbox" class="verify"> Pick whichever sounds more convincing</label>
+          </div>
 
-      <div class="code-result" id="codeResult"></div>
+          <div class="confidence">
+            <label class="field-label" for="conf3">How confident are you in your judgment?</label>
+            <input type="range" id="conf3" min="1" max="5" step="1" value="3">
+            <div class="conf-scale"><span>Not at all</span><span>Very</span></div>
+            <div class="conf-value" id="confLabel3"></div>
+          </div>
 
-    </section>
+          <div class="reveal" id="reveal">
+            <strong>For the record:</strong> Claim A is a well-known myth, and Claim B is
+            closer to what brain imaging actually shows. If you picked A, you're in
+            good company, since it's one of the most repeated myths there is.
+            But being right wasn't the point. What matters is <em>how</em> you
+            decided, and whether you felt you could.
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="lock3" disabled>Lock in my answer</button>
+            <button class="btn" id="next3" style="display:none" onclick="showScreen('s4')">Last situation →</button>
+          </div>
+
+        </div>
 
 
-    <!-- =========================
-         FINAL
-    ========================= -->
+        <!-- SITUATION 4: YOUR OWN VOICE -->
 
-    <section class="final">
+        <div class="screen" id="screen-s4">
 
-      <h2>Maybe the answer was never on the server.</h2>
+          <span class="situation-tag">💌 Situation 4 · Your own voice</span>
 
-      <p>
-        Kant called it <em>Sapere Aude</em>: dare to use your own understanding.
-        AI can help us think further, but the courage to think is still ours.
-      </p>
+          <h2>Text a friend you let down.</h2>
 
-      <p>
-        A 404 doesn't mean the world is broken. It means it's time to look
-        somewhere else, and sometimes that somewhere is inside.
-      </p>
+          <p>
+            You missed something that really mattered to them. Write the
+            message you would send, in your own words.
+          </p>
 
-      <p style="font-size:16px; margin-top:22px;">
-        This page grew out of my dev blog post,
-        <a class="blog"
-           href="https://fiona27nguyen.substack.com/p/what-happens-when-ai-disappears"
-           target="_blank" rel="noopener noreferrer">What Happens When AI Disappears?</a>
-      </p>
+          <div class="ai-box">
+            <div class="ai-box-head"><span class="dot"></span> AI Assistant <em>offline</em></div>
+            <button class="ask-ai" onclick="askAI(this)">✨ Ask AI</button>
+            <span class="ai-msg" aria-live="polite"></span>
+          </div>
 
-      <div class="btn-row">
-        <button class="btn light" onclick="location.reload()">↻ Reload this page</button>
-        <a class="btn ghost" href="infographic.html">← Back to Infographic</a>
-        <a class="btn ghost" href="index.html">About Me</a>
+          <textarea id="voice" placeholder="Hey, I'm really sorry about..." style="min-height:150px"></textarea>
+          <div class="hint" id="voiceCount">0 / 30 characters minimum</div>
+
+          <span class="field-label">Normally, would you ask AI to help word this?</span>
+          <div class="options row">
+            <label class="option"><input type="radio" name="heart" value="yes"> Yes</label>
+            <label class="option"><input type="radio" name="heart" value="maybe"> Maybe</label>
+            <label class="option"><input type="radio" name="heart" value="no"> No</label>
+          </div>
+
+          <div class="confidence" style="margin-top:4px">
+            <label class="field-label" for="conf4">How confident are you that this sounds like <em>you</em>?</label>
+            <input type="range" id="conf4" min="1" max="5" step="1" value="3">
+            <div class="conf-scale"><span>Not at all</span><span>Very</span></div>
+            <div class="conf-value" id="confLabel4"></div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="next4" disabled onclick="showResults()">See my results →</button>
+          </div>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <div class="screen" id="screen-result">
+
+          <h2>Your offline report</h2>
+
+          <p>
+            This isn't a test, and there's no passing score. It's a small mirror
+            for how you reach for help and how much you trust your own thinking.
+          </p>
+
+          <div class="report">
+
+            <div class="gauge-card">
+              <svg class="gauge" viewBox="0 0 200 125">
+                <defs>
+                  <linearGradient id="gaugeGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#f5a8c0"></stop>
+                    <stop offset="100%" stop-color="#b84f76"></stop>
+                  </linearGradient>
+                </defs>
+                <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none"
+                      stroke="#f8dce5" stroke-width="16" stroke-linecap="round"></path>
+                <path id="gaugeFill" d="M 20 100 A 80 80 0 0 1 180 100" fill="none"
+                      stroke="url(#gaugeGrad)" stroke-width="16" stroke-linecap="round"
+                      stroke-dasharray="251.33" stroke-dashoffset="251.33"></path>
+                <text x="100" y="92" text-anchor="middle" class="gauge-num" id="gaugeNum">0</text>
+                <text x="100" y="114" text-anchor="middle" class="gauge-cap">self-trust · out of 100</text>
+              </svg>
+              <div class="gauge-sub">
+                Built from how confident you felt in your own thinking across the four situations.
+              </div>
+            </div>
+
+            <div class="side-stats">
+              <div class="stat">
+                <div class="num" id="statReach">0</div>
+                <div class="cap">times you reached for the AI button</div>
+              </div>
+              <div class="stat">
+                <div class="cap" style="margin:0 0 4px">Your AI footprint</div>
+                <div class="num" id="statFoot" style="font-size:32px">0 / 8</div>
+                <div class="fp-grid" id="fpGrid"></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="bars">
+            <h4>Expectation vs. reality</h4>
+            <div class="bar-row">
+              <span>You predicted</span>
+              <div class="bar-track"><div class="bar-fill alt" id="barPred"></div></div>
+              <span class="bar-val" id="barPredVal"></span>
+            </div>
+            <div class="bar-row">
+              <span>You felt</span>
+              <div class="bar-track"><div class="bar-fill" id="barActual"></div></div>
+              <span class="bar-val" id="barActualVal"></span>
+            </div>
+            <div class="bar-note" id="gapNote"></div>
+          </div>
+
+          <div class="bars">
+            <h4>Confidence by situation</h4>
+            <div class="bar-row">
+              <span>Writing</span>
+              <div class="bar-track"><div class="bar-fill" id="bar1"></div></div>
+              <span class="bar-val" id="barVal1"></span>
+            </div>
+            <div class="bar-row">
+              <span>Planning</span>
+              <div class="bar-track"><div class="bar-fill" id="bar2"></div></div>
+              <span class="bar-val" id="barVal2"></span>
+            </div>
+            <div class="bar-row">
+              <span>Judgment</span>
+              <div class="bar-track"><div class="bar-fill" id="bar3"></div></div>
+              <span class="bar-val" id="barVal3"></span>
+            </div>
+            <div class="bar-row">
+              <span>Own voice</span>
+              <div class="bar-track"><div class="bar-fill" id="bar4"></div></div>
+              <span class="bar-val" id="barVal4"></span>
+            </div>
+            <div class="bar-note" id="heartNote"></div>
+          </div>
+
+          <div class="verdict">
+            <small>Today you were</small>
+            <h3 id="verdictTitle"></h3>
+            <p id="verdictText"></p>
+          </div>
+
+          <div class="rules">
+            <h3>Your personal rule: think first, then ask.</h3>
+            <p>
+              Using AI isn't the problem. Letting it replace your own thinking is.
+              Pick the habits you'd like to try:
+            </p>
+            <div class="rule-chips">
+              <button class="rule-chip" onclick="toggleRule(this)">Write my own first draft before opening AI</button>
+              <button class="rule-chip" onclick="toggleRule(this)">Make a guess before asking for the answer</button>
+              <button class="rule-chip" onclick="toggleRule(this)">Check one claim myself each week</button>
+              <button class="rule-chip" onclick="toggleRule(this)">Explain what I learned in my own words</button>
+            </div>
+            <div class="rule-summary" id="ruleSummary"></div>
+          </div>
+
+          <div class="final-q">
+            <h3>Do you still trust yourself?</h3>
+            <p>
+              Maybe the real challenge of <em>Sapere Aude</em> today isn't giving up
+              AI. It's learning how to use it without forgetting how to think
+              without it.
+            </p>
+          </div>
+
+          <div class="actions">
+            <button class="btn ghost" onclick="resetAll()">↺ Try again</button>
+            <button class="btn ghost" id="copyBtn" onclick="copyResult(this)">📋 Copy my result</button>
+            <a class="btn" href="infographic.html">← Back to Infographic</a>
+            <a class="btn ghost" href="index.html">About Me</a>
+          </div>
+
+        </div>
+
       </div>
 
     </section>
@@ -1143,150 +1955,619 @@
   </main>
 
 
+  <div class="reflex" id="reflex">🖐 AI reflex<b id="reflexNum">0</b></div>
+
+
   <script>
+
+    /* =========================
+       STATE
+    ========================= */
+
+    const screens = ["intro", "boot", "habits", "s1", "s2", "s3", "s4", "result"];
+
+    const screenLabels = {
+      intro: "Before we begin",
+      boot: "Shutting down…",
+      habits: "Warm-up",
+      s1: "Situation 1 of 4 · Writing",
+      s2: "Situation 2 of 4 · Problem solving",
+      s3: "Situation 3 of 4 · Judgment",
+      s4: "Situation 4 of 4 · Your own voice",
+      result: "Your offline report"
+    };
+
+    const state = {
+      reach: 0,
+      conf: [3, 3, 3, 3],
+      pred: 3,
+      habits: [],
+      heart: null
+    };
+
+    const confLabels = ["Not at all", "A little", "Somewhat", "Fairly", "Very"];
+    const predLabels = ["I'd really struggle", "It'd be hard", "Probably okay-ish", "Pretty well", "Easily fine"];
+    const habitIcons = ["✉️", "💡", "📚", "📄", "🛒", "🔎", "🗓️", "🌐"];
+
+    const aiMessages = [
+      "AI is offline. It's just you now.",
+      "No response. What's your first instinct?",
+      "Still offline. Try your own idea first.",
+      "Nothing yet. You might know more than you think."
+    ];
+
+    let msgIndex = 0;
+    let bootToken = 0;
+    let pauseTimer = null;
+    let pauseDone = false;
+    let lastSummary = "";
 
     const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 
     /* =========================
-       URL TYPING
+       HERO: FAKE CHAT TYPING
     ========================= */
 
-    async function typeUrl() {
-
-      const el = document.getElementById("urlText");
-      const full = "https://ask-ai.com/the-answer-to-everything";
-
-      for (let i = 1; i <= full.length; i++) {
-        el.textContent = full.slice(0, i);
-        await sleep(45);
-      }
-    }
-
-    typeUrl();
-
-
-    /* =========================
-       RETRY BUTTON
-    ========================= */
-
-    const retryMessages = [
-      "Still 404. The page didn't come back.",
-      "Reloading won't bring it back.",
-      "Have you tried thinking about it?",
-      "The server isn't coming back. Try the troubleshooting below.",
-      "You're really committed to this button. 😄"
+    const heroPrompts = [
+      "Write my essay intro for me…",
+      "Reply to my friend and make it sound nice…",
+      "Tell me what I should decide…",
+      "Is this claim actually true?…"
     ];
 
-    let attempts = 0;
-    let retrying = false;
+    async function heroTyping() {
 
-    async function retry() {
+      const typed = document.getElementById("heroTyped");
+      const error = document.getElementById("heroError");
+      let i = 0;
 
-      if (retrying) return;
-      retrying = true;
+      while (true) {
 
-      attempts++;
-      document.getElementById("attemptNum").textContent = attempts;
+        typed.textContent = "";
+        error.classList.remove("show");
 
-      const icon = document.getElementById("reloadIcon");
-      const bar = document.getElementById("loadbar");
-      const big = document.getElementById("big404");
+        for (const ch of heroPrompts[i % heroPrompts.length]) {
+          typed.textContent += ch;
+          await sleep(55);
+        }
 
-      icon.classList.remove("spin");
-      bar.classList.remove("run");
-      void bar.offsetWidth;
-      icon.classList.add("spin");
-      bar.classList.add("run");
-
-      await sleep(950);
-
-      big.classList.remove("glitch");
-      void big.offsetWidth;
-      big.classList.add("glitch");
-
-      document.getElementById("errMsg").textContent =
-        retryMessages[Math.min(attempts - 1, retryMessages.length - 1)];
-
-      if (attempts >= 5) {
-        document.getElementById("retryBtn").textContent = "↻ Try again (really?)";
-        document.getElementById("troubleBtn").classList.add("pulse");
+        await sleep(600);
+        error.classList.add("show");
+        await sleep(2200);
+        i++;
       }
+    }
 
-      await sleep(500);
-      big.classList.remove("glitch");
-      icon.classList.remove("spin");
-      retrying = false;
+    heroTyping();
+
+
+    /* =========================
+       SCREENS + PROGRESS
+    ========================= */
+
+    function showScreen(name) {
+
+      screens.forEach(s => {
+        document
+          .getElementById("screen-" + s)
+          .classList.toggle("active", s === name);
+      });
+
+      const i = screens.indexOf(name);
+
+      document.getElementById("pfill").style.width =
+        (i / (screens.length - 1)) * 100 + "%";
+
+      document.getElementById("plabel").textContent = screenLabels[name];
+
+      document.getElementById("reflex").classList.toggle(
+        "show",
+        ["s1", "s2", "s3", "s4"].includes(name)
+      );
+
+      document.getElementById("experience")
+        .scrollIntoView({ behavior: "smooth" });
+
+      if (name === "boot") runBoot();
+      if (name === "s1") startPause();
     }
 
 
     /* =========================
-       TROUBLESHOOTING + CONSOLE
+       BOOT: SHUTDOWN SEQUENCE
     ========================= */
 
-    const dInputs = document.querySelectorAll(".d-input");
-    let logText = "";
-
-    function addLine(parent, className, text) {
+    function addLog(text) {
+      const log = document.getElementById("bootLog");
       const line = document.createElement("div");
-      if (className) line.className = className;
       line.textContent = text;
-      parent.appendChild(line);
+      log.appendChild(line);
     }
 
-    function updateDebug() {
+    async function runBoot() {
 
-      let done = 0;
-      const body = document.getElementById("consoleBody");
-      body.innerHTML = "";
+      const token = ++bootToken;
+      const tiles = [...document.querySelectorAll(".tile")];
+      const end = document.getElementById("bootEnd");
 
-      const lines = [];
+      tiles.forEach(t => t.classList.remove("offline", "flicker"));
+      document.getElementById("bootLog").innerHTML = "";
+      end.classList.remove("show");
 
-      dInputs.forEach(input => {
+      addLog("> Announcement: all AI services are shutting down.");
+      await sleep(1000);
+      if (token !== bootToken) return;
 
-        const value = input.value.trim();
-        const ok = value.length >= 3;
-        const card = input.closest(".dcard");
+      for (const tile of tiles) {
 
-        card.classList.toggle("done", ok);
-        card.querySelector(".chip").textContent = ok ? "✓ done" : "pending";
+        tile.classList.add("flicker");
+        await sleep(600);
+        if (token !== bootToken) return;
 
-        if (ok) {
-          done++;
-          lines.push("> " + input.dataset.fn + "(" + JSON.stringify(value) + ")");
-        }
+        tile.classList.remove("flicker");
+        tile.classList.add("offline");
+        addLog("> " + tile.dataset.name + " ........ OFFLINE");
+        await sleep(350);
+        if (token !== bootToken) return;
+      }
+
+      addLog("> Reconnecting... failed.");
+      await sleep(900);
+      if (token !== bootToken) return;
+
+      end.classList.add("show");
+    }
+
+    function skipBoot() {
+
+      bootToken++;
+
+      document.querySelectorAll(".tile").forEach(t => {
+        t.classList.remove("flicker");
+        t.classList.add("offline");
       });
 
-      document.getElementById("dCount").textContent = done + " / 4";
-      document.getElementById("dFill").style.width = (done / 4) * 100 + "%";
-
-      if (done === 0) {
-        addLine(body, "dim", "> waiting for you to think...");
-        addLine(body, "dim", "> (the log fills in as you type)");
-      } else {
-        lines.forEach(l => addLine(body, "", l));
-      }
-
-      if (done === 4) {
-        addLine(body, "ok", "> status: 200 OK ✓");
-        addLine(body, "note", "# The answer wasn't missing. It was waiting for you to ask yourself first.");
-        lines.push("> status: 200 OK");
-        lines.push("# The answer wasn't missing. It was waiting for you to ask yourself first.");
-      }
-
-      logText = lines.join("\n");
+      document.getElementById("bootEnd").classList.add("show");
     }
 
-    dInputs.forEach(input => input.addEventListener("input", updateDebug));
-    updateDebug();
 
-    function copyLog(btn) {
+    /* =========================
+       ASK AI BUTTON (always offline)
+    ========================= */
 
-      const text = logText || "(empty log)";
+    function askAI(btn) {
+
+      state.reach++;
+
+      btn.classList.remove("shake");
+      void btn.offsetWidth;
+      btn.classList.add("shake");
+
+      const msg = btn.parentElement.querySelector(".ai-msg");
+      msg.textContent = aiMessages[msgIndex % aiMessages.length];
+      msgIndex++;
+
+      const badge = document.getElementById("reflex");
+      document.getElementById("reflexNum").textContent = state.reach;
+      badge.classList.remove("bump");
+      void badge.offsetWidth;
+      badge.classList.add("bump");
+    }
+
+
+    /* =========================
+       SLIDERS
+    ========================= */
+
+    function bindConf(n) {
+
+      const input = document.getElementById("conf" + n);
+      const label = document.getElementById("confLabel" + n);
+
+      function update() {
+        state.conf[n - 1] = Number(input.value);
+        label.textContent = input.value + " / 5 · " + confLabels[input.value - 1];
+      }
+
+      input.addEventListener("input", update);
+      update();
+    }
+
+    [1, 2, 3, 4].forEach(bindConf);
+
+    const predInput = document.getElementById("pred");
+    const predLabel = document.getElementById("predLabel");
+
+    function updatePred() {
+      state.pred = Number(predInput.value);
+      predLabel.textContent = predInput.value + " / 5 · " + predLabels[predInput.value - 1];
+    }
+
+    predInput.addEventListener("input", updatePred);
+    updatePred();
+
+
+    /* =========================
+       HABITS
+    ========================= */
+
+    const habitBoxes = document.querySelectorAll(".habit");
+
+    habitBoxes.forEach(b => b.addEventListener("change", () => {
+      state.habits = [...habitBoxes].filter(x => x.checked).map(x => Number(x.value));
+    }));
+
+
+    /* =========================
+       SITUATION 1: WRITING
+    ========================= */
+
+    const wordSets = [
+      ["lantern", "river", "secret"],
+      ["umbrella", "midnight", "bridge"],
+      ["clock", "orchard", "whisper"],
+      ["compass", "thunder", "library"],
+      ["mirror", "harbor", "feather"],
+      ["staircase", "snow", "violin"]
+    ];
+
+    let currentSet = -1;
+
+    function newWords() {
+
+      let i;
+
+      do {
+        i = Math.floor(Math.random() * wordSets.length);
+      } while (i === currentSet);
+
+      currentSet = i;
+
+      document.getElementById("words").innerHTML =
+        wordSets[i]
+          .map(w => '<span class="word-chip">' + w + '</span>')
+          .join("");
+    }
+
+    newWords();
+
+    const story = document.getElementById("story");
+    const storyCount = document.getElementById("storyCount");
+    const next1 = document.getElementById("next1");
+
+    story.addEventListener("input", () => {
+
+      const len = story.value.trim().length;
+
+      storyCount.textContent = len + " / 40 characters minimum";
+      next1.disabled = len < 40;
+    });
+
+    function startPause() {
+
+      if (pauseDone) return;
+
+      clearInterval(pauseTimer);
+
+      const overlay = document.getElementById("thinkOverlay");
+      const num = document.getElementById("thinkNum");
+      const arc = document.getElementById("thinkArc");
+      const circ = 213.63;
+
+      let left = 8;
+
+      story.disabled = true;
+      overlay.classList.remove("hide");
+      num.textContent = left;
+
+      arc.style.transition = "none";
+      arc.style.strokeDashoffset = 0;
+      void arc.getBoundingClientRect();
+      arc.style.transition = "stroke-dashoffset 8s linear";
+      arc.style.strokeDashoffset = circ;
+
+      pauseTimer = setInterval(() => {
+
+        left--;
+        num.textContent = Math.max(left, 0);
+
+        if (left <= 0) {
+          clearInterval(pauseTimer);
+          pauseDone = true;
+          overlay.classList.add("hide");
+          story.disabled = false;
+          story.focus({ preventScroll: true });
+        }
+
+      }, 1000);
+    }
+
+
+    /* =========================
+       SITUATION 2: BUDGET
+    ========================= */
+
+    const budgetNames = ["Food", "Transport", "Study", "Fun", "Savings"];
+    const budgetColors = ["#f5a8c0", "#e88cab", "#d96b91", "#b84f76", "#7a3a55"];
+
+    const bsliders = document.querySelectorAll(".bslider");
+    const curveRadios = document.querySelectorAll('input[name="curve"]');
+    const next2 = document.getElementById("next2");
+
+    document.getElementById("legend").innerHTML =
+      budgetNames
+        .map((n, i) => '<span><i style="background:' + budgetColors[i] + '"></i>' + n + '</span>')
+        .join("");
+
+    function updateBudget() {
+
+      let total = 0;
+      const vals = [];
+
+      bsliders.forEach(s => {
+        const v = Number(s.value);
+        vals.push(v);
+        total += v;
+        s.parentElement.querySelector("output").textContent = "$" + v;
+      });
+
+      const denom = Math.max(total, 50);
+
+      document.getElementById("stack").innerHTML =
+        vals
+          .map((v, i) =>
+            '<div style="width:' + (v / denom * 100) + '%;background:' + budgetColors[i] + '"></div>'
+          )
+          .join("");
+
+      const remaining = 50 - total;
+      const el = document.getElementById("remaining");
+
+      if (remaining > 0) {
+        el.textContent = "$" + remaining + " left to assign";
+        el.className = "remaining";
+      } else if (remaining === 0) {
+        el.textContent = "Perfectly balanced ✓";
+        el.className = "remaining ok";
+      } else {
+        el.textContent = "$" + Math.abs(remaining) + " over budget";
+        el.className = "remaining over";
+      }
+
+      document.getElementById("curveball").classList.toggle("show", remaining === 0);
+
+      const curveChosen = [...curveRadios].some(r => r.checked);
+      next2.disabled = !(remaining === 0 && curveChosen);
+    }
+
+    bsliders.forEach(s => s.addEventListener("input", updateBudget));
+    curveRadios.forEach(r => r.addEventListener("change", updateBudget));
+
+
+    /* =========================
+       SITUATION 3: JUDGMENT
+    ========================= */
+
+    const trustRadios = document.querySelectorAll('input[name="trust"]');
+    const verifyBoxes = document.querySelectorAll(".verify");
+    const lock3 = document.getElementById("lock3");
+    const next3 = document.getElementById("next3");
+
+    function updateJudgment() {
+
+      const picked = [...trustRadios].some(r => r.checked);
+      const checked = [...verifyBoxes].some(c => c.checked);
+
+      lock3.disabled = !(picked && checked);
+    }
+
+    trustRadios.forEach(r => r.addEventListener("change", updateJudgment));
+    verifyBoxes.forEach(c => c.addEventListener("change", updateJudgment));
+
+    lock3.addEventListener("click", () => {
+
+      document.getElementById("reveal").classList.add("show");
+
+      trustRadios.forEach(r => r.disabled = true);
+      verifyBoxes.forEach(c => c.disabled = true);
+
+      lock3.style.display = "none";
+      next3.style.display = "inline-block";
+
+      document.getElementById("reveal")
+        .scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+
+    /* =========================
+       SITUATION 4: YOUR OWN VOICE
+    ========================= */
+
+    const voice = document.getElementById("voice");
+    const voiceCount = document.getElementById("voiceCount");
+    const heartRadios = document.querySelectorAll('input[name="heart"]');
+    const next4 = document.getElementById("next4");
+
+    function updateVoice() {
+
+      const len = voice.value.trim().length;
+      const picked = [...heartRadios].find(r => r.checked);
+
+      voiceCount.textContent = len + " / 30 characters minimum";
+      state.heart = picked ? picked.value : null;
+      next4.disabled = !(len >= 30 && picked);
+    }
+
+    voice.addEventListener("input", updateVoice);
+    heartRadios.forEach(r => r.addEventListener("change", updateVoice));
+
+
+    /* =========================
+       RESULTS
+    ========================= */
+
+    function countUp(el, to) {
+
+      let n = 0;
+
+      const timer = setInterval(() => {
+        n += 2;
+
+        if (n >= to) {
+          n = to;
+          clearInterval(timer);
+        }
+
+        el.textContent = n;
+      }, 18);
+    }
+
+    function showResults() {
+
+      const c = state.conf;
+      const avg = c.reduce((a, b) => a + b, 0) / c.length;
+      const pct = Math.round((avg / 5) * 100);
+
+      /* stats */
+
+      document.getElementById("statReach").textContent = state.reach;
+      document.getElementById("statFoot").textContent = state.habits.length + " / 8";
+
+      document.getElementById("fpGrid").innerHTML =
+        habitIcons
+          .map((icon, i) =>
+            '<div class="fp' + (state.habits.includes(i) ? ' on' : '') + '">' + icon + '</div>'
+          )
+          .join("");
+
+      /* gauge reset */
+
+      document.getElementById("gaugeFill").style.strokeDashoffset = 251.33;
+      document.getElementById("gaugeNum").textContent = "0";
+
+      /* bars reset */
+
+      ["barPred", "barActual", "bar1", "bar2", "bar3", "bar4"].forEach(id => {
+        document.getElementById(id).style.width = "0%";
+      });
+
+      document.getElementById("barPredVal").textContent = state.pred + "/5";
+      document.getElementById("barActualVal").textContent = avg.toFixed(1) + "/5";
+
+      [1, 2, 3, 4].forEach(n => {
+        document.getElementById("barVal" + n).textContent = c[n - 1] + "/5";
+      });
+
+      /* expectation vs reality */
+
+      const gap = avg - state.pred;
+      let gapText;
+
+      if (gap <= -0.75) {
+        gapText = "You expected to manage better than you actually felt. " +
+                  "That gap is exactly why it helps to practice thinking on your own " +
+                  "before reaching for a tool.";
+      } else if (gap >= 0.75) {
+        gapText = "You felt more capable than you predicted. " +
+                  "You may be underestimating how much you can do on your own.";
+      } else {
+        gapText = "Your prediction was close to how it actually felt. " +
+                  "You know yourself well.";
+      }
+
+      document.getElementById("gapNote").textContent = gapText;
+
+      /* heart check */
+
+      let heartText;
+
+      if (state.heart === "yes") {
+        heartText = "When words carry real emotion, you'd still hand them to AI. " +
+                    "Worth noticing: your friend wants your voice, not a perfect sentence.";
+      } else if (state.heart === "maybe") {
+        heartText = "You hesitated about asking AI to word your apology, " +
+                    "which suggests part of you wants it to sound like you.";
+      } else {
+        heartText = "You'd trust your own voice when it matters. " +
+                    "That's a skill worth protecting.";
+      }
+
+      document.getElementById("heartNote").textContent = heartText;
+
+      /* verdict */
+
+      let title, text;
+
+      if (avg >= 4 && state.reach <= 2) {
+        title = "The Self-Reliant Thinker";
+        text = "You leaned on your own judgment and felt good about it. " +
+               "One thing to remember: confidence isn't the same as being right, " +
+               "so keep testing your ideas against other people and other sources.";
+      } else if (avg >= 3) {
+        title = "The Balanced Navigator";
+        text = "You trusted yourself in some moments and felt the pull to reach " +
+               "for help in others. That's a healthy place to be: using AI as a " +
+               "tool while keeping your own thinking in the driver's seat.";
+      } else {
+        title = "The Help-First Thinker";
+        text = "Working without AI felt uncomfortable, and that's okay. " +
+               "Confidence in your own thinking grows with practice, " +
+               "and every time you try first, it gets a little stronger.";
+      }
+
+      const reachNote =
+        state.reach === 0
+          ? " You never reached for the AI button at all."
+          : " You reached for the AI button " + state.reach +
+            (state.reach === 1 ? " time" : " times") +
+            ", which shows how automatic that habit can become.";
+
+      document.getElementById("verdictTitle").textContent = title;
+      document.getElementById("verdictText").textContent = text + reachNote;
+
+      /* shareable summary */
+
+      lastSummary =
+        'I tried the "What Happens When AI Disappears?" experiment. ' +
+        'My self-trust score: ' + pct + '/100. ' +
+        'I reached for the AI button ' + state.reach +
+        (state.reach === 1 ? ' time' : ' times') + '. ' +
+        'Result: ' + title + '.';
+
+      document.getElementById("copyBtn").textContent = "📋 Copy my result";
+
+      showScreen("result");
+
+      /* animate */
+
+      setTimeout(() => {
+
+        document.getElementById("gaugeFill").style.strokeDashoffset =
+          251.33 * (1 - pct / 100);
+
+        countUp(document.getElementById("gaugeNum"), pct);
+
+        document.getElementById("barPred").style.width = (state.pred / 5) * 100 + "%";
+        document.getElementById("barActual").style.width = (avg / 5) * 100 + "%";
+
+        [1, 2, 3, 4].forEach(n => {
+          document.getElementById("bar" + n).style.width = (c[n - 1] / 5) * 100 + "%";
+        });
+
+      }, 400);
+    }
+
+
+    /* =========================
+       COPY RESULT
+    ========================= */
+
+    function copyResult(btn) {
 
       function fallback() {
         const area = document.createElement("textarea");
-        area.value = text;
+        area.value = lastSummary;
         document.body.appendChild(area);
         area.select();
 
@@ -1303,295 +2584,96 @@
       }
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text)
+        navigator.clipboard.writeText(lastSummary)
           .then(() => { btn.textContent = "Copied ✓"; })
           .catch(fallback);
       } else {
         fallback();
       }
-
-      setTimeout(() => { btn.textContent = "Copy log"; }, 2000);
     }
 
 
     /* =========================
-       GAME: THE OFFLINE RUNNER
+       PERSONAL RULE
     ========================= */
 
-    const canvas = document.getElementById("game");
-    const ctx = canvas.getContext("2d");
-
-    const W = 760;
-    const H = 240;
-    const groundY = 190;
-    const EMOJI_FONT = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif';
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const obstacleIcons = ["⏰", "❓", "📄", "📚"];
-
-    const overMessages = [
-      "You tripped. No AI to blame, so try again.",
-      "Every problem you clear on your own counts.",
-      "Failing and retrying is how thinking works.",
-      "Notice how you got faster the more you played."
-    ];
-
-    const player = { x: 80, size: 44 };
-
-    const game = {
-      state: "idle",
-      y: groundY,
-      vy: 0,
-      speed: 5,
-      dist: 0,
-      score: 0,
-      best: 0,
-      obstacles: [],
-      nextGap: 0,
-      last: 0,
-      overCount: 0
-    };
-
-    function startGame() {
-
-      game.state = "run";
-      game.y = groundY;
-      game.vy = 0;
-      game.speed = 5;
-      game.dist = 0;
-      game.score = 0;
-      game.obstacles = [];
-      game.nextGap = 120;
-      game.last = performance.now();
-
-      document.getElementById("gScore").textContent = "0";
-      document.getElementById("gameMsg").textContent = "";
-
-      requestAnimationFrame(loop);
+    function toggleRule(btn) {
+      btn.classList.toggle("selected");
+      updateRules();
     }
 
-    function jump() {
+    function updateRules() {
 
-      if (game.state !== "run") {
-        startGame();
-        return;
-      }
+      const selected = [...document.querySelectorAll(".rule-chip.selected")]
+        .map(b => b.textContent);
 
-      if (game.y >= groundY) {
-        game.vy = -11;
-      }
+      document.getElementById("ruleSummary").textContent =
+        selected.length
+          ? "My rule: " + selected.join(" · ")
+          : "";
     }
-
-    function update(dt) {
-
-      game.vy += 0.65 * dt;
-      game.y += game.vy * dt;
-
-      if (game.y >= groundY) {
-        game.y = groundY;
-        game.vy = 0;
-      }
-
-      game.speed = Math.min(game.speed + 0.002 * dt, 10);
-      game.dist += game.speed * dt;
-
-      /* spawn */
-
-      const lastObs = game.obstacles[game.obstacles.length - 1];
-
-      if (!lastObs || lastObs.x < W - game.nextGap) {
-        game.obstacles.push({
-          x: W + 20,
-          size: 38,
-          icon: obstacleIcons[Math.floor(Math.random() * obstacleIcons.length)],
-          passed: false
-        });
-        game.nextGap = 200 + game.speed * 22 + Math.random() * 160;
-      }
-
-      /* move + collide */
-
-      for (const o of game.obstacles) {
-
-        o.x -= game.speed * dt;
-
-        if (!o.passed && o.x + o.size < player.x) {
-          o.passed = true;
-          game.score++;
-          document.getElementById("gScore").textContent = game.score;
-        }
-
-        const px = player.x + 6;
-        const pw = player.size - 16;
-        const py = game.y - player.size + 8;
-        const ph = player.size - 10;
-
-        const ox = o.x + 6;
-        const ow = o.size - 12;
-        const oy = groundY - o.size + 8;
-        const oh = o.size - 10;
-
-        if (px < ox + ow && px + pw > ox && py < oy + oh && py + ph > oy) {
-          endGame();
-          return;
-        }
-      }
-
-      game.obstacles = game.obstacles.filter(o => o.x > -60);
-    }
-
-    function endGame() {
-
-      game.state = "over";
-
-      if (game.score > game.best) {
-        game.best = game.score;
-        document.getElementById("gBest").textContent = game.best;
-      }
-
-      document.getElementById("gameMsg").textContent =
-        overMessages[game.overCount % overMessages.length];
-
-      game.overCount++;
-    }
-
-    function draw() {
-
-      ctx.clearRect(0, 0, W, H);
-
-      /* sky */
-
-      ctx.fillStyle = "#fff5f8";
-      ctx.fillRect(0, 0, W, H);
-
-      /* thought clouds */
-
-      ctx.globalAlpha = .45;
-      ctx.font = "30px " + EMOJI_FONT;
-
-      for (let i = 0; i < 3; i++) {
-        const cx = ((i * 300 - game.dist * 0.25) % (W + 160) + (W + 160)) % (W + 160) - 60;
-        ctx.fillText("💭", cx, 60 + (i % 2) * 28);
-      }
-
-      ctx.globalAlpha = 1;
-
-      /* ground */
-
-      ctx.strokeStyle = "#d9a8ba";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(0, groundY + 4);
-      ctx.lineTo(W, groundY + 4);
-      ctx.stroke();
-
-      ctx.fillStyle = "#ebc7d3";
-
-      for (let i = 0; i < 14; i++) {
-        const gx = ((i * 70 - game.dist) % (W + 70) + (W + 70)) % (W + 70) - 30;
-        ctx.fillRect(gx, groundY + 14, 20, 3);
-      }
-
-      /* obstacles */
-
-      for (const o of game.obstacles) {
-        ctx.font = o.size + "px " + EMOJI_FONT;
-        ctx.fillText(o.icon, o.x, groundY);
-      }
-
-      /* player */
-
-      ctx.font = player.size + "px " + EMOJI_FONT;
-      ctx.fillText("🧠", player.x, game.y);
-
-      /* overlay text */
-
-      ctx.textAlign = "center";
-      ctx.fillStyle = "#442d38";
-
-      if (game.state === "idle") {
-        ctx.font = "bold 22px Arial";
-        ctx.fillText("Press Space or tap to start", W / 2, 100);
-        ctx.font = "15px Arial";
-        ctx.fillStyle = "#765d68";
-        ctx.fillText("Jump over problems. No AI allowed.", W / 2, 128);
-      }
-
-      if (game.state === "over") {
-        ctx.font = "bold 26px Arial";
-        ctx.fillText("GAME OVER", W / 2, 96);
-        ctx.font = "15px Arial";
-        ctx.fillStyle = "#765d68";
-        ctx.fillText(game.score + " problems solved on your own · Space or tap to retry", W / 2, 126);
-      }
-
-      ctx.textAlign = "left";
-    }
-
-    function loop(now) {
-
-      if (game.state !== "run") {
-        draw();
-        return;
-      }
-
-      const dt = Math.min((now - game.last) / 16.667, 2);
-      game.last = now;
-
-      update(dt);
-      draw();
-
-      requestAnimationFrame(loop);
-    }
-
-    function isGameVisible() {
-      const r = canvas.getBoundingClientRect();
-      return r.top < window.innerHeight * 0.8 && r.bottom > window.innerHeight * 0.2;
-    }
-
-    window.addEventListener("keydown", e => {
-
-      const tag = e.target && e.target.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA") return;
-
-      if ((e.code === "Space" || e.code === "ArrowUp") && isGameVisible()) {
-        e.preventDefault();
-        jump();
-      }
-    });
-
-    canvas.addEventListener("pointerdown", e => {
-      e.preventDefault();
-      jump();
-    });
-
-    draw();
-    window.addEventListener("load", draw);
 
 
     /* =========================
-       STATUS CODES
+       RESET
     ========================= */
 
-    const codeMessages = [
-      "Great goal. Think first, then ask.",
-      "Honest answer. Noticing it is the first step to taking your thinking back.",
-      "Exactly. When the answer isn't out there, you're the one who has to find it.",
-      "Honest too. The fix isn't to avoid AI, it's to practice thinking without it."
-    ];
+    function resetAll() {
 
-    function pickCode(card, index) {
+      state.reach = 0;
+      state.conf = [3, 3, 3, 3];
+      state.habits = [];
+      state.heart = null;
+      msgIndex = 0;
 
-      document.querySelectorAll(".code-card")
+      bootToken++;
+      clearInterval(pauseTimer);
+      pauseDone = false;
+
+      document.getElementById("reflexNum").textContent = "0";
+
+      habitBoxes.forEach(b => b.checked = false);
+      predInput.value = 3;
+      updatePred();
+
+      story.value = "";
+      story.disabled = true;
+      storyCount.textContent = "0 / 40 characters minimum";
+      next1.disabled = true;
+      document.getElementById("thinkOverlay").classList.remove("hide");
+
+      bsliders.forEach(s => s.value = 0);
+      curveRadios.forEach(r => r.checked = false);
+      updateBudget();
+
+      trustRadios.forEach(r => { r.checked = false; r.disabled = false; });
+      verifyBoxes.forEach(c => { c.checked = false; c.disabled = false; });
+      document.getElementById("reveal").classList.remove("show");
+      lock3.style.display = "";
+      lock3.disabled = true;
+      next3.style.display = "none";
+
+      voice.value = "";
+      heartRadios.forEach(r => r.checked = false);
+      updateVoice();
+
+      [1, 2, 3, 4].forEach(n => {
+        const input = document.getElementById("conf" + n);
+        input.value = 3;
+        input.dispatchEvent(new Event("input"));
+      });
+
+      document.querySelectorAll(".ai-msg").forEach(m => m.textContent = "");
+
+      document.querySelectorAll(".rule-chip")
         .forEach(c => c.classList.remove("selected"));
+      updateRules();
 
-      card.classList.add("selected");
-      document.getElementById("codeResult").textContent = codeMessages[index];
+      newWords();
+      showScreen("intro");
     }
+
+    updateBudget();
 
   </script>
 
